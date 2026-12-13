@@ -713,6 +713,11 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
     <p id="num" style="color:var(--muted);font-size:.9rem"></p>
     <a class="btn main" id="send">Reply on WhatsApp</a>
   </div>
+  <div id="declined" hidden>
+    <div class="big">❤️</div>
+    <h1>No pressure. ❤️</h1>
+    <p>Thanks for being honest. Your comfort comes first, and there are no hard feelings.</p>
+  </div>
   <small>
     Made with Make Am by <strong>Kepha</strong><br>
     <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a><br>
@@ -749,6 +754,9 @@ const T={
 ,'Best friend':{q:'You know you’re stuck with me, right?',sub:'Official best-friend contract. Lifetime subscription.',face:'🫶',yes:'Obviously',no:'Let me think',lines:'Too late, the paperwork is done.\\nOur friendship has no cancellation fee.\\nI know too many of your secrets.',win:'Bestie status confirmed!',after:'More memories, more madness, more us.',picks:'Food run, Long call, Random adventure',color:'#e5a83b'}
 ,'Thank you':{q:'Can I say a proper thank you?',sub:'You made a difference, and I noticed.',face:'💐',yes:'Of course',no:'You don’t have to',lines:'I really mean it.\\nLet me appreciate you small.\\nKindness deserves to be celebrated.',win:'You deserve your flowers.',after:'Thank you for being you. It means more than you know.',picks:'A hug, A treat, A heartfelt message',color:'#48a9a6'}
 ,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\\nOne celebration won’t hurt.\\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
+,'Make it official':{q:'Can we make this official?',sub:'No games, no guessing. I genuinely want to see where this goes. ❤️',face:'💍',yes:'Let’s do this ❤️',no:'I need time',lines:'I had to shoot my shot. 😅\\nNo rush, take your time.\\nWhatever your answer, I respect it.',win:'New chapter unlocked! 💖',after:'Let’s build something honest, one day at a time.',picks:'Our first date, Set some boundaries, Take it slow',color:'#ff5c9a'}
+,'Talking stage':{q:'So… are we taking this somewhere?',sub:'I like our vibe. Just checking if you feel it too. 👀',face:'👀',yes:'I’m feeling you',no:'Let’s just vibe',lines:'I had to ask. 😂\\nNo pressure, I can read the room.\\nYour honesty is safe with me.',win:'The plot is plotting! 💗',after:'Let’s see where this goes, without forcing anything.',picks:'A proper date, More calls, Keep getting to know each other',color:'#c084fc'}
+,'Link up':{q:'You free to link up with me?',sub:'Good vibes, good company. We can plan something simple.',face:'📍',yes:'I’m down',no:'Not this time',lines:'I know outside is calling. 😂\\nWe can pick another day.\\nNo wahala, your schedule comes first.',win:'Link-up confirmed! 🎉',after:'Let’s agree on a time and place.',picks:'Food spot, Movie, Walk and gist',color:'#38bdf8'}
 ,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\\nTrust the process.\\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}};
 
 const enc=async o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')};
@@ -773,6 +781,9 @@ function spawnParticles(){
 
 const templateMeta={
 'Ask someone out':['romance','💗','A little courage goes a long way'],
+'Make it official':['romance','💍','Turn the talking stage into something real'],
+'Talking stage':['romance','👀','Find out where this is going'],
+'Link up':['life','📍','Make a plan and meet up'],
 'After Dark (18+)':['adult','🔞','For consenting adults only — no pressure'],
 'Secret admirer':['romance','💌','Drop a sweet little hint'],
 'Flirty dare':['romance','😏','Turn up the playful energy'],
@@ -994,10 +1005,15 @@ function view(d){
   function onNoEnter(e){if(e.pointerType==='mouse')dodge(e)}
   function onNoDown(e){if(e.pointerType!=='mouse')dodge(e)}
   function onNoKeyboard(e){if(e.detail===0)dodge(e)}
-  no.addEventListener('pointerenter',onNoEnter);
-  no.addEventListener('pointerdown',onNoDown);
-  no.addEventListener('click',onNoKeyboard);
-  yes.onclick=win;
+  if(s('tpl')==='After Dark (18+)'){
+    no.addEventListener('click',e=>{e.preventDefault();$('ask').hidden=true;$('declined').hidden=false;scrollTo(0,0)});
+    yes.onclick=win;
+  }else{
+    no.addEventListener('pointerenter',onNoEnter);
+    no.addEventListener('pointerdown',onNoDown);
+    no.addEventListener('click',onNoKeyboard);
+    yes.onclick=win;
+  }
 }
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
