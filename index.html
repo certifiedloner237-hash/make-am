@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open me 👀</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--c:#d81b60}
+body{font:17px/1.5 system-ui,sans-serif;background:#14101a;color:#fff;padding:20px;min-height:100vh;overflow-x:hidden}
+main{max-width:480px;margin:auto}
+label{display:block;margin-top:14px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px;margin-top:4px;border-radius:10px;border:1px solid #ffffff33;background:#221c2b;color:#fff}
+input[type=color]{height:46px;padding:4px}
+textarea{min-height:110px}
+button,a.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:99px;padding:13px 26px;margin:8px 6px 0 0;cursor:pointer;text-decoration:none;background:#fff;color:#14101a}
+.main{background:var(--c)!important;color:#fff!important}
+#view{text-align:center;padding-top:8vh}
+.big{font-size:4.5rem;line-height:1.3}
+h1{font-size:clamp(1.8rem,8vw,2.5rem);margin:8px 0 14px;overflow-wrap:anywhere}
+p{overflow-wrap:anywhere;white-space:pre-line}
+#no{transition:left .2s,top .2s}
+.pick.on{outline:3px solid var(--c)}
+small{display:block;margin-top:24px;opacity:.65}
+.m{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="make">
+<h1>Make your own "you can't say no" page</h1>
+<p>Pick a style, change the words, send the link.</p>
+<form id="f">
+<label>Style<select id="tpl"></select></label>
+<label>Your name<input name="from" maxlength="30" required></label>
+<label>Their name<input name="to" maxlength="30"></label>
+<label>Your question<input name="q" maxlength="120" required></label>
+<label>Extra message<textarea name="sub" maxlength="300"></textarea></label>
+<label>Emoji<input name="face" maxlength="8"></label>
+<label>Yes button<input name="yes" maxlength="30" required></label>
+<label>No button<input name="no" maxlength="30" required></label>
+<label>Teasing lines when they press No (one per line)<textarea name="lines" maxlength="600"></textarea></label>
+<label>Title after yes<input name="win" maxlength="80" required></label>
+<label>Message after yes<textarea name="after" maxlength="300"></textarea></label>
+<label>Choices after yes (optional, separate with commas)<input name="picks" maxlength="150"></label>
+<label>Your WhatsApp number with country code (optional)<input name="wa" inputmode="tel" maxlength="20" placeholder="+237 6XX XXX XXX"></label>
+<label>Colour<input name="color" type="color"></label>
+<button class="main">Create my link</button>
+</form>
+<div id="res" hidden>
+<label>Your link<input id="link" readonly></label>
+<button id="copy">Copy</button><a class="btn" id="share">Share on WhatsApp</a><a class="btn" id="try" target="_blank">Preview</a>
+</div>
+<small>Nothing is saved on a server: your words travel inside the link, so anyone who has the link can read them.</small>
+</main>
+
+<main id="view" hidden>
+<div id="ask">
+<div class="big" id="face"></div>
+<h1 id="q"></h1>
+<p id="sub"></p>
+<p id="tease"></p>
+<button class="main" id="yes"></button><button id="no"></button>
+</div>
+<div id="done" hidden>
+<div class="big">🥳</div>
+<h1 id="win"></h1>
+<p id="after"></p>
+<div id="picks"></div>
+<p id="num"></p>
+<a class="btn main" id="send">Reply on WhatsApp</a>
+</div>
+<small>Made by a user of this page maker. Only send money to people you know.<br><a href="./" style="color:inherit">Make your own</a></small>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const T={
+'Ask someone out':{q:'Will you go out with me?',sub:'No pressure (small pressure).',face:'🥺',yes:'Yes 💖',no:'No',lines:'Ah ah, where you going?\nYour finger slipped.\nThink about it small.\nEven the button don tire.',win:'I knew you would say yes!',after:'Now pick our date.',picks:'Food, Ice cream, Beach walk',color:'#d81b60'},
+'Beg for money':{q:'Abeg, send me 2k',sub:'A registered emergency. Audited by me.',face:'🧎🏾',yes:'I go send 💸',no:'I no get',lines:'Check the other pocket.\nI saw you buy data yesterday.\nMy stomach is typing a complaint.\n"I no get" has been rejected.',win:'A legend! A philanthropist!',after:'Your name will be mentioned at my graduation.',picks:'',color:'#3f7d20'},
+'Party invite':{q:'You are coming to my party, yes?',sub:'Date, time and place go here.',face:'🎉',yes:'I dey come',no:'I busy',lines:'Busy doing what?\nThere will be food.\nI already counted you.',win:'Correct person!',after:'Come hungry.',picks:'I will bring drinks, I will bring vibes',color:'#6a3de8'},
+'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\nI have practised this apology.\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'}};
+
+const enc=async o=>{const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=async s=>{const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
+
+function maker(){
+const f=$('f');
+for(const k in T)$('tpl').add(new Option(k));
+const fill=()=>{for(const[k,v]of Object.entries(T[$('tpl').value]))f.elements[k].value=v;$('res').hidden=true};
+$('tpl').onchange=fill;fill();
+f.onsubmit=async e=>{e.preventDefault();
+const d=Object.fromEntries(new FormData(f));
+const url=location.href.split('#')[0]+'#'+await enc(d);
+$('link').value=url;$('try').href=url;
+$('share').href='https://wa.me/?text='+encodeURIComponent('I get something for you 👀 '+url);
+$('res').hidden=false;$('copy').textContent='Copy';$('res').scrollIntoView({behavior:'smooth'})};
+$('copy').onclick=async()=>{$('link').select();try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Copied'}catch{$('copy').textContent='Press and hold the link to copy'}};
+}
+
+function view(d){
+$('make').hidden=true;$('view').hidden=false;
+const s=k=>String(d[k]||'');
+if(/^#[0-9a-f]{6}$/i.test(s('color')))document.documentElement.style.setProperty('--c',s('color'));
+$('face').textContent=s('face');
+$('q').textContent=(s('to')?s('to')+', ':'')+s('q');
+$('sub').textContent=s('sub')+(s('from')?'\nFrom '+s('from'):'');
+$('yes').textContent=s('yes')||'Yes';$('no').textContent=s('no')||'No';
+$('win').textContent=s('win');$('after').textContent=s('after');
+const wa=s('wa').replace(/\D/g,'');
+const send=pick=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(pick?' My choice: '+pick:''));
+send();
+if(wa)$('num').textContent='WhatsApp: +'+wa;else $('send').hidden=true;
+s('picks').split(',').map(x=>x.trim()).filter(Boolean).forEach(t=>{const b=document.createElement('button');b.className='pick';b.textContent=t;
+b.onclick=()=>{[...$('picks').children].forEach(p=>p.classList.toggle('on',p===b));send(t)};$('picks').append(b)});
+const lines=s('lines').split('\n').filter(x=>x.trim()).slice(0,10);
+if(!lines.length)lines.push('Try again.');
+const no=$('no'),yes=$('yes');let n=0,last=0,won=false;
+function win(){if(won)return;won=true;$('ask').hidden=true;$('done').hidden=false;scrollTo(0,0);
+for(let i=0;i<50;i++){const m=document.createElement('span');m.className='m';m.textContent=['🎉','💖','✨'][i%3];m.style.left=Math.random()*100+'vw';m.style.animationDuration=2+Math.random()*3+'s';m.style.animationDelay=Math.random()*2+'s';m.onanimationend=()=>m.remove();document.body.append(m)}}
+function dodge(e){e.preventDefault();
+if(n>lines.length){if(e.type==='click')win();return}
+if(Date.now()-last<350)return;last=Date.now();
+if(n===lines.length){n++;no.removeAttribute('style');no.textContent=s('yes')||'Yes';no.className='main';return}
+$('tease').textContent=lines[n++];
+yes.style.fontSize=1+n*.1+'rem';
+no.style.position='fixed';no.style.margin='0';no.style.zIndex=2;
+no.style.left=12+Math.random()*Math.max(0,innerWidth-no.offsetWidth-24)+'px';
+no.style.top=12+Math.random()*Math.max(0,innerHeight-no.offsetHeight-24)+'px'}
+['pointerenter','pointerdown','click'].forEach(t=>no.addEventListener(t,dodge));
+yes.onclick=win;
+}
+
+addEventListener('hashchange',()=>location.reload());
+if(location.hash.length>1)dec(location.hash.slice(1)).then(view).catch(()=>{maker();alert('That link is broken. Ask for it again, or make your own.')});
+else maker();
+</script>
+</body>
+</html>
