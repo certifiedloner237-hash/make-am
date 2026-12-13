@@ -22,16 +22,22 @@ export default {
     if(!env.GEMINI_API_KEY)return json({error:"AI service is not configured yet."},503);
     let body;try{body=await request.json()}catch{return json({error:"Invalid request."},400)}
     const clean=(v,n)=>String(v||"").trim().slice(0,n);
-    const choice=clean(body.choice,120),situation=clean(body.situation,500);
-    if(!choice||!situation)return json({error:"A choice and situation are required."},400);
+    const field=clean(body.field,30),fieldLabel=clean(body.fieldLabel,80);
+    const current=clean(body.current||body.choice,600),situation=clean(body.situation,500);
+    if(!current||!situation)return json({error:"A current message and situation are required."},400);
     const prompt=[
-      "You write short, natural, playful message options for Make Am.",
-      "Generate exactly 3 distinct ways to phrase or present the selected choice in the given situation.",
-      "Keep the same meaning and choice. Be warm, concise, locally natural, respectful, and do not invent facts.",
+      "You are the Make Am writing assistant. Help the creator rewrite one field in a playful, natural, locally fluent way.",
+      "Generate exactly 3 distinct alternatives for the requested field. Preserve the original intent and context.",
+      "For teasing lines, return 3 short lines separated by newline characters in each suggestion. For choices, return a comma-separated set of concise choices.",
+      "Keep wording respectful, natural, concise, and suitable for the selected template. Never add pressure, threats, or invented personal facts.",
       "Return only valid JSON in this exact shape: {\"suggestions\":[\"...\",\"...\",\"...\"]}.",
-      "Situation: "+situation,"Extra context: "+clean(body.details,500),
-      "Template: "+clean(body.template,80),"Recipient: "+clean(body.recipient,60),
-      "Selected choice: "+choice
+      "Field: "+(fieldLabel||field||"Message"),
+      "Current wording: "+current,
+      "Situation/question: "+situation,
+      "Extra message: "+clean(body.details,500),
+      "Existing teasing lines: "+clean(body.teasing,600),
+      "Template: "+clean(body.template,80),
+      "Recipient: "+clean(body.recipient,60)
     ].join("\n");
     try{
       const result=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{
