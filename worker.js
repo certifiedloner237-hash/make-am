@@ -28,11 +28,11 @@ export default {
       "You write short, natural, playful message options for Make Am.",
       "Generate exactly 3 distinct ways to phrase or present the selected choice in the given situation.",
       "Keep the same meaning and choice. Be warm, concise, locally natural, respectful, and do not invent facts.",
-      "Return only valid JSON in this exact shape: {\\"suggestions\\":[\\"...\\",\\"...\\",\\"...\\"]}.",
+      "Return only valid JSON in this exact shape: {\"suggestions\":[\"...\",\"...\",\"...\"]}.",
       "Situation: "+situation,"Extra context: "+clean(body.details,500),
       "Template: "+clean(body.template,80),"Recipient: "+clean(body.recipient,60),
       "Selected choice: "+choice
-    ].join("\\n");
+    ].join("\n");
     try{
       const result=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{
         method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
