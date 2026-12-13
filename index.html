@@ -6,6 +6,11 @@
 <title>Make Am 👀</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d0a12">
+<meta name="description" content="Make Am — create fun, personal invitation and message links to share with anyone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make Am 👀 — Create a moment">
+<meta property="og:description" content="Build a fun personalised question or invitation and share it with someone.">
+<meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -741,8 +746,8 @@ const T={
 ,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\\nOne celebration won’t hurt.\\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
 ,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\\nTrust the process.\\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}};
 
-const enc=async o=>{const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const dec=async s=>{const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
+const enc=async o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')};
+const dec=async s=>{const base=s.replace(/-/g,'+').replace(/_/g,'/');const padded=base+'='.repeat((4-base.length%4)%4);const binary=atob(padded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))};
 
 // floating emoji particles
 function spawnParticles(){
