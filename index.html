@@ -353,7 +353,7 @@ small a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
     <div class="big" id="face"></div>
     <h1 id="q"></h1>
     <p id="sub"></p>
-    <p id="tease"></p>
+    <p id="tease" aria-live="polite"></p>
     <div>
       <button class="main" id="yes"></button>
       <button id="no"></button>
@@ -465,7 +465,7 @@ function view(d){
     e.preventDefault();
     if(Date.now()-last<320)return;last=Date.now();
     if(n>=lines.length){
-      no.removeAttribute('style');no.textContent=s('yes')||'Yes';no.className='main';
+      no.removeAttribute('style');no.id='yes-final';no.textContent=s('yes')||'Yes';no.className='main';
       no.removeEventListener('pointerenter',onNoEnter);
       no.removeEventListener('pointerdown',onNoDown);
       no.removeEventListener('click',onNoKeyboard);
