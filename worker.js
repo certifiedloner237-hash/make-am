@@ -40,17 +40,17 @@ export default {
       "Recipient: "+clean(body.recipient,60)
     ].join("\n");
     try{
-      const result=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{
+      const result=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{
         method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
         body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.9,responseMimeType:"application/json"}})
       });
       const payload=await result.json();
-      if(!result.ok)return json({error:"AI request failed. Please try again shortly."},502);
+      if(!result.ok){const message=payload.error?.message||"The AI provider rejected the request.";return json({error:message.slice(0,220)},502);}
       const raw=payload.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
       const parsed=JSON.parse(raw);
       const suggestions=Array.isArray(parsed.suggestions)?parsed.suggestions.map(x=>clean(x,180)).filter(Boolean).slice(0,3):[];
       if(!suggestions.length)return json({error:"AI returned no suggestions. Try again."},502);
       return json({suggestions});
-    }catch{return json({error:"Could not generate suggestions right now."},502)}
+    }catch(error){return json({error:(error?.message||"Could not generate suggestions right now.").slice(0,220)},502)}
   }
 };
