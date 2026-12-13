@@ -316,7 +316,7 @@ input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
 }
 
-.saved-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}.saved-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.saved-head h3{font-size:.92rem;letter-spacing:-.02em}.saved-head span{font-size:.65rem;color:var(--muted)}.saved-list{display:grid;gap:8px}.saved-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04)}.saved-item-copy{min-width:0;flex:1}.saved-item-copy b{display:block;font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.saved-item-copy small{margin:2px 0 0;font-size:.6rem;color:var(--muted)}.saved-item button{margin:0;padding:8px 11px;font-size:.65rem;box-shadow:none}.saved-open{background:var(--c);color:#fff}.saved-delete{background:rgba(255,255,255,.09);color:var(--muted)}.saved-empty{font-size:.7rem;color:var(--muted);padding:8px 2px}
+.saved-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}.saved-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.saved-head h3{font-size:1rem;letter-spacing:-.03em;margin-top:3px}.saved-head>span{font-size:.65rem;color:var(--muted)}.saved-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-5px 0 10px}.saved-tools select{width:auto;max-width:65%;margin:0;padding:8px 10px;font-size:.68rem}.saved-tools>span{font-size:.59rem;color:var(--muted)}.saved-list{display:grid;gap:8px}.saved-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04)}.saved-item-copy{min-width:0;flex:1}.saved-item-copy b{display:block;font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.saved-item-copy small{margin:2px 0 0;font-size:.6rem;color:var(--muted)}.saved-item button{margin:0;padding:8px 10px;font-size:.63rem;box-shadow:none}.saved-open{background:var(--c);color:#fff}.saved-action{background:rgba(255,255,255,.09);color:var(--text);border:1px solid var(--border)}.saved-delete{background:rgba(255,255,255,.09);color:var(--muted)}.saved-empty{font-size:.7rem;color:var(--muted);padding:8px 2px}
 
 /* ===== Template gallery + live builder ===== */
 .builder-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 13px}
@@ -405,7 +405,10 @@ input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
       <button class="main" style="width:100%;margin-top:22px;padding:16px">Create my link ✨</button>
     </form>
     <button id="clearDraft" class="utility" type="button">Clear saved draft</button>
-    <section class="saved-section" aria-labelledby="savedTitle"><div class="saved-head"><h3 id="savedTitle">Your saved creations</h3><span id="savedCount">0 saved</span></div><div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div></section>
+    <section class="saved-section" aria-labelledby="savedTitle"><div class="saved-head"><div><span class="section-kicker">03 / YOUR LIBRARY</span><h3 id="savedTitle">My Creations</h3></div><span id="savedCount">0 saved</span></div>
+      <input id="savedSearch" class="template-search" type="search" placeholder="⌕  Search your creations..." aria-label="Search saved creations">
+      <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option></select><span id="savedHint">Stored on this device</span></div>
+      <div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div></section>
     <p id="draftNote" role="status" aria-live="polite">Your unfinished form is saved only on this device.</p>
 
     <div id="res" hidden>
@@ -547,21 +550,29 @@ function updateLivePreview(){
 function maker(){
   const f=$('f'),DRAFT_KEY='make-am-draft-v1';
   const SAVED_KEY='make-am-saved-v1';
+  const getSaved=()=>{try{return JSON.parse(localStorage.getItem(SAVED_KEY)||'[]')}catch{return []}};
+  const putSaved=items=>{try{localStorage.setItem(SAVED_KEY,JSON.stringify(items));return true}catch{return false}};
   const renderSaved=()=>{
-    let items=[];try{items=JSON.parse(localStorage.getItem(SAVED_KEY)||'[]')}catch{}
+    const items=getSaved(),term=$('savedSearch').value.toLowerCase(),filter=$('savedFilter').value;
+    const filtered=items.filter(item=>(filter==='all'||(item.category||'fun')===filter)&&((item.title||'')+' '+(item.template||'')).toLowerCase().includes(term));
     const list=$('savedList');list.innerHTML='';$('savedCount').textContent=items.length+' saved';
-    if(!items.length){const p=document.createElement('p');p.className='saved-empty';p.textContent='Save a link you create and it will stay on this device.';list.append(p);return}
-    items.forEach((item,index)=>{
+    if(!items.length){const p=document.createElement('p');p.className='saved-empty';p.textContent='Your library is empty. Create a link and tap Save this creation.';list.append(p);return}
+    if(!filtered.length){const p=document.createElement('p');p.className='saved-empty';p.textContent='No creations match this search or category.';list.append(p);return}
+    filtered.forEach(item=>{
       const row=document.createElement('div');row.className='saved-item';
       const copy=document.createElement('div');copy.className='saved-item-copy';
       const title=document.createElement('b');title.textContent=item.title||'Untitled creation';
-      const date=document.createElement('small');date.textContent=item.date||'Saved on this device';
+      const date=document.createElement('small');date.textContent=(item.template||'Custom creation')+' · '+(item.date||'Saved on this device');
       copy.append(title,date);
       const open=document.createElement('button');open.type='button';open.className='saved-open';open.textContent='Open';open.onclick=()=>location.href=item.url;
-      const del=document.createElement('button');del.type='button';del.className='saved-delete';del.textContent='×';del.setAttribute('aria-label','Delete '+(item.title||'saved creation'));del.onclick=()=>{items.splice(index,1);localStorage.setItem(SAVED_KEY,JSON.stringify(items));renderSaved()};
-      row.append(copy,open,del);list.append(row);
+      const rename=document.createElement('button');rename.type='button';rename.className='saved-action';rename.textContent='Edit';rename.onclick=()=>{const next=prompt('Name this creation:',item.title||'');if(next===null||!next.trim())return;const all=getSaved(),entry=all.find(x=>x.url===item.url);if(entry){entry.title=next.trim().slice(0,90);putSaved(all);renderSaved()}};
+      const copyLink=document.createElement('button');copyLink.type='button';copyLink.className='saved-action';copyLink.textContent='Copy';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(item.url);copyLink.textContent='Copied ✓'}catch{copyLink.textContent='Hold link to copy'}};
+      const del=document.createElement('button');del.type='button';del.className='saved-delete';del.textContent='×';del.setAttribute('aria-label','Delete '+(item.title||'saved creation'));del.onclick=()=>{if(!confirm('Delete this saved creation?'))return;putSaved(getSaved().filter(x=>x.url!==item.url));renderSaved()};
+      row.append(copy,open,rename,copyLink,del);list.append(row);
     });
   };
+  $('savedSearch').addEventListener('input',renderSaved);
+  $('savedFilter').addEventListener('change',renderSaved);
   for(const k in T)$('tpl').add(new Option(k));
   const fill=()=>{for(const[k,v]of Object.entries(T[$('tpl').value]))f.elements[k].value=v;$('res').hidden=true};
   const saveDraft=()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}};
@@ -585,8 +596,9 @@ function maker(){
     let items=[];try{items=JSON.parse(localStorage.getItem(SAVED_KEY)||'[]')}catch{}
     if(items.some(item=>item.url===url)){$('saveCreation').textContent='Already saved ✓';return}
     const title=(f.elements.to.value?f.elements.to.value+' — ':'')+(f.elements.q.value||'Make Am creation');
-    items.unshift({title,url,date:new Date().toLocaleDateString()});items=items.slice(0,30);
-    try{localStorage.setItem(SAVED_KEY,JSON.stringify(items));$('saveCreation').textContent='Saved ✓';renderSaved()}catch{$('saveCreation').textContent='Storage full'}
+    const template=$('tpl').value,category=templateMeta[template]?.[0]||'fun';
+    items.unshift({title,url,date:new Date().toLocaleDateString(),template,category});items=items.slice(0,50);
+    if(putSaved(items)){$('saveCreation').textContent='Saved ✓';renderSaved()}else $('saveCreation').textContent='Storage full';
   };
   renderSaved();
   $('copy').onclick=async()=>{
