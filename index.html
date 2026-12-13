@@ -178,6 +178,17 @@ button:hover,a.btn:hover{
   background:rgba(255,255,255,.2);
 }
 
+.choice-card{display:grid;gap:9px;text-align:left;padding:13px;margin:10px 0;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.055)}
+.choice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.choice-title{font-weight:800}
+.choice-title.selected{color:#b9a0ff}
+.choice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.choice-actions button,.suggestion{border:1px solid var(--border);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.1);color:var(--text);font:inherit;font-size:.85rem}
+.choice-actions button:disabled{opacity:.55}
+.suggestion-list{display:grid;gap:7px}
+.suggestion{border-radius:12px;text-align:left;width:100%;cursor:pointer}
+.suggestion.selected{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.ai-note{font-size:.78rem;color:var(--muted)}
 /* Yes / No in view mode */
 #view button{
   min-width:140px;
@@ -851,13 +862,35 @@ function view(d){
   $('yes').textContent=s('yes')||'Yes';$('no').textContent=s('no')||'No';
   $('win').textContent=s('win');$('after').textContent=s('after');
   const wa=s('wa').replace(/\D/g,'');
-  const send=pick=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(pick?' My choice: '+pick:''));
+  let selectedReply='';
+  const send=()=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(selectedReply?' My choice: '+selectedReply:''));
   send();
   if(wa)$('num').textContent='WhatsApp: +'+wa;else $('send').hidden=true;
-  s('picks').split(',').map(x=>x.trim()).filter(Boolean).forEach(t=>{
-    const b=document.createElement('button');b.className='pick';b.textContent=t;
-    b.onclick=()=>{[...$('picks').children].forEach(p=>p.classList.toggle('on',p===b));send(t)};
-    $('picks').append(b);
+  const aiEndpoint='https://make-am-ai.certifiedloner237.workers.dev/generate';
+  const picks=$('picks');picks.innerHTML='';
+  s('picks').split(',').map(x=>x.trim()).filter(Boolean).forEach(choice=>{
+    const card=document.createElement('section');card.className='choice-card';
+    const head=document.createElement('div');head.className='choice-head';
+    const title=document.createElement('span');title.className='choice-title';title.textContent=choice;
+    const actions=document.createElement('div');actions.className='choice-actions';
+    const choose=document.createElement('button');choose.type='button';choose.textContent='Choose';
+    choose.onclick=()=>{selectedReply=choice;send();picks.querySelectorAll('.choice-title').forEach(el=>el.classList.toggle('selected',el===title));};
+    const generate=document.createElement('button');generate.type='button';generate.textContent='✨ Generate with AI';
+    const list=document.createElement('div');list.className='suggestion-list';
+    const note=document.createElement('p');note.className='ai-note';note.textContent='Get fresh wording for this choice.';
+    generate.onclick=async()=>{
+      generate.disabled=true;generate.textContent='Generating…';note.textContent='AI is thinking of fresh ways to say it…';list.innerHTML='';
+      try{
+        const response=await fetch(aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({situation:s('q'),details:s('sub'),template:s('tpl'),choice,recipient:s('to')})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not generate suggestions.');
+        const suggestions=Array.isArray(data.suggestions)?data.suggestions:[];
+        if(!suggestions.length)throw new Error('No suggestions returned. Try again.');
+        note.textContent='Tap a suggestion to use it in your WhatsApp reply.';
+        suggestions.slice(0,3).forEach(line=>{const option=document.createElement('button');option.type='button';option.className='suggestion';option.textContent=line;option.onclick=()=>{selectedReply=line;send();list.querySelectorAll('.suggestion').forEach(el=>el.classList.toggle('selected',el===option));};list.append(option)});
+      }catch(error){note.textContent=error.message||'Something went wrong. Please try again.'}
+      finally{generate.disabled=false;generate.textContent='✨ Generate again'}
+    };
+    actions.append(choose,generate);head.append(title,actions);card.append(head,note,list);picks.append(card);
   });
   const lines=s('lines').split('\n').filter(x=>x.trim()).slice(0,10);
   if(!lines.length)lines.push('Try again.');
