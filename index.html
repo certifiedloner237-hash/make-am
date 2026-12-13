@@ -28,7 +28,7 @@ body{
   line-height:1.55;
   background:var(--bg);
   color:var(--text);
-  padding:20px 16px 48px;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
   overflow-x:hidden;
   position:relative;
 }
@@ -280,6 +280,10 @@ small a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
 
 /* install button */
 #install{margin-bottom:12px;}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
+}
 </style>
 </head>
 <body>
