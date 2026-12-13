@@ -1005,15 +1005,10 @@ function view(d){
   function onNoEnter(e){if(e.pointerType==='mouse')dodge(e)}
   function onNoDown(e){if(e.pointerType!=='mouse')dodge(e)}
   function onNoKeyboard(e){if(e.detail===0)dodge(e)}
-  if(s('tpl')==='After Dark (18+)'){
-    no.addEventListener('click',e=>{e.preventDefault();$('ask').hidden=true;$('declined').hidden=false;scrollTo(0,0)});
-    yes.onclick=win;
-  }else{
-    no.addEventListener('pointerenter',onNoEnter);
-    no.addEventListener('pointerdown',onNoDown);
-    no.addEventListener('click',onNoKeyboard);
-    yes.onclick=win;
-  }
+  no.addEventListener('pointerenter',onNoEnter);
+  no.addEventListener('pointerdown',onNoDown);
+  no.addEventListener('click',onNoKeyboard);
+  yes.onclick=win;
 }
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
