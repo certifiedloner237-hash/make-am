@@ -315,6 +315,38 @@ input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
 }
+
+/* ===== Template gallery + live builder ===== */
+.builder-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 13px}
+.builder-head h2{font-size:1.18rem;letter-spacing:-.04em;margin:3px 0}
+.builder-head p{font-size:.76rem;color:var(--muted)}
+.section-kicker{font-size:.61rem;letter-spacing:.15em;font-weight:800;color:#f2b9d3}
+.template-count{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.category-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
+.category-tabs::-webkit-scrollbar{display:none}
+.category-tab{flex:0 0 auto;border:1px solid var(--border);background:rgba(255,255,255,.055);color:var(--muted);border-radius:999px;padding:8px 12px;font:600 .72rem inherit;cursor:pointer}
+.category-tab.active{background:rgba(216,27,96,.2);border-color:rgba(255,143,189,.55);color:#fff}
+.template-search{margin:2px 0 12px!important;padding:11px 14px!important;border-radius:13px!important;font-size:.82rem!important}
+.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:17px}
+.template-card{display:flex;align-items:center;gap:10px;text-align:left;margin:0;padding:12px 10px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.045);color:var(--text);box-shadow:none;min-width:0}
+.template-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.template-card.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 17%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.template-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.09);font-size:1.15rem;flex:0 0 auto}
+.template-copy{min-width:0}
+.template-copy b{display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.template-copy small{display:block;margin:2px 0 0;font-size:.59rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-preview{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:19px;padding:14px 15px 15px;margin:3px 0 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 19%,#17111e),rgba(255,255,255,.035))}
+.live-preview:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-35px;top:-50px;background:var(--c);filter:blur(45px);opacity:.35;pointer-events:none}
+.preview-top{display:flex;align-items:center;justify-content:space-between;font-size:.55rem;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.preview-dot{width:6px;height:6px;border-radius:50%;background:#8ee6a4;box-shadow:0 0 8px #8ee6a4}
+.preview-emoji{font-size:1.8rem;margin:10px 0 2px}
+.live-preview strong{display:block;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.live-preview p{font-size:.7rem;color:var(--muted);margin-top:5px}
+.preview-from{display:block;margin-top:10px;font-size:.56rem;letter-spacing:.1em;color:#f2b9d3;font-weight:800}
+.form-kicker{margin:8px 0 2px}
+.empty-templates{grid-column:1/-1;text-align:center;padding:18px;color:var(--muted);font-size:.75rem}
+@media(max-width:360px){.template-grid{gap:7px}.template-card{padding:10px 7px;gap:7px}.template-icon{width:31px;height:31px}}
+
 </style>
 </head>
 <body>
@@ -341,7 +373,13 @@ input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
 
   <div class="card">
     <form id="f">
-      <label>Style<select id="tpl" name="tpl"></select></label>
+      <div class="builder-head"><div><span class="section-kicker">01 / PICK YOUR VIBE</span><h2>What are we making?</h2><p>Choose a starting point. Make it yours.</p></div><span class="template-count" id="templateCount"></span></div>
+      <div class="category-tabs" id="categoryTabs" aria-label="Template categories"></div>
+      <input id="templateSearch" class="template-search" type="search" placeholder="⌕  Search ideas..." aria-label="Search templates">
+      <div class="template-grid" id="templateGrid"></div>
+      <select id="tpl" name="tpl" hidden aria-hidden="true"></select>
+      <div class="live-preview" id="livePreview"><div class="preview-top"><span>LIVE PREVIEW</span><span class="preview-dot"></span></div><div class="preview-emoji" id="previewFace">🥺</div><strong id="previewQuestion">Your question goes here…</strong><p id="previewSub">Your message will appear here.</p><span class="preview-from" id="previewFrom">FROM YOU</span></div>
+      <div class="section-kicker form-kicker">02 / MAKE IT PERSONAL</div>
       <label>Your name<input name="from" maxlength="30" required></label>
       <label>Their name<input name="to" maxlength="30"></label>
       <label>Your question<input name="q" maxlength="120" required></label>
@@ -435,7 +473,14 @@ const T={
 'Appreciation':{q:'Can I remind you how special you are?',sub:'A little appreciation goes a long way.',face:'🌻',yes:'I’m listening',no:'You’re doing too much',lines:'Compliments are free.\\nJust accept your flowers.\\nThis message has been approved by the kindness department.',win:'You deserve every good thing.',after:'Keep being your wonderful self. Never forget that.',picks:'A hug, A sweet treat, A proper catch-up',color:'#e5a83b'},
 'Study date':{q:'Study together with me?',sub:'We can be productive… or at least try.',face:'📚',yes:'Let’s lock in',no:'I’m busy',lines:'We need an accountability partner.\\nSnacks will be provided.\\nYour future self says yes.',win:'Study squad activated!',after:'Bring your notes. I’ll bring the good energy.',picks:'Library, Coffee shop, Online study',color:'#48a9a6'},
 'Long distance':{q:'Can we make the distance feel smaller?',sub:'Different places, same team.',face:'🌍',yes:'Always ❤️',no:'Not today',lines:'One call can change the whole day.\\nI saved you a little time.\\nDistance is not stronger than effort.',win:'Same team, no matter the miles.',after:'Let’s make our next moment count.',picks:'Video call, Movie night, Plan a visit',color:'#648cff'},
-'Truth or dare':{q:'Are you brave enough to play?',sub:'One question. One dare. No backing out.',face:'🎲',yes:'Bring it on',no:'I’m scared',lines:'It’s just a little fun.\\nThe dice have spoken.\\nYou can’t leave the game now.',win:'Game on! 😈',after:'Your turn to choose the challenge.',picks:'Truth, Dare, Double or nothing',color:'#ff4f83'}};
+'Truth or dare':{q:'Are you brave enough to play?',sub:'One question. One dare. No backing out.',face:'🎲',yes:'Bring it on',no:'I’m scared',lines:'It’s just a little fun.\\nThe dice have spoken.\\nYou can’t leave the game now.',win:'Game on! 😈',after:'Your turn to choose the challenge.',picks:'Truth, Dare, Double or nothing',color:'#ff4f83'}}
+,'Flirty dare':{q:'I dare you to make my day interesting. Deal?',sub:'You know this could get fun.',face:'😏',yes:'I accept',no:'I’m innocent',lines:'Innocent people don’t click this link.\\nThe dare is very reasonable.\\nDon’t leave me hanging.',win:'I like your energy! 🔥',after:'Your first mission: make me smile.',picks:'Send a voice note, Pick a song, Ask me anything',color:'#ff4f83'}
+,'Movie night':{q:'Movie night with me?',sub:'You pick the movie, I’ll bring the snacks.',face:'🍿',yes:'I’m in',no:'Not tonight',lines:'The snacks are getting lonely.\\nOne movie. Zero pressure.\\nI already saved you a seat.',win:'Movie night secured!',after:'Now let’s agree on what to watch.',picks:'Comedy, Romance, Action, Your choice',color:'#648cff'}
+,'Best friend':{q:'You know you’re stuck with me, right?',sub:'Official best-friend contract. Lifetime subscription.',face:'🫶',yes:'Obviously',no:'Let me think',lines:'Too late, the paperwork is done.\\nOur friendship has no cancellation fee.\\nI know too many of your secrets.',win:'Bestie status confirmed!',after:'More memories, more madness, more us.',picks:'Food run, Long call, Random adventure',color:'#e5a83b'}
+,'Thank you':{q:'Can I say a proper thank you?',sub:'You made a difference, and I noticed.',face:'💐',yes:'Of course',no:'You don’t have to',lines:'I really mean it.\\nLet me appreciate you small.\\nKindness deserves to be celebrated.',win:'You deserve your flowers.',after:'Thank you for being you. It means more than you know.',picks:'A hug, A treat, A heartfelt message',color:'#48a9a6'}
+,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\\nOne celebration won’t hurt.\\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
+,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\\nTrust the process.\\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}
+;
 
 const enc=async o=>{const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=async s=>{const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
@@ -456,15 +501,56 @@ function spawnParticles(){
   }
 }
 
+
+const templateMeta={
+'Ask someone out':['romance','💗','A little courage goes a long way'],
+'Secret admirer':['romance','💌','Drop a sweet little hint'],
+'Flirty dare':['romance','😏','Turn up the playful energy'],
+'Long distance':['romance','🌍','Make the miles feel smaller'],
+'Birthday surprise':['celebrations','🎂','Make their day feel special'],
+'Party invite':['celebrations','🎉','Get the whole crew together'],
+'Graduation':['celebrations','🎓','Celebrate the big win'],
+'Beg for money':['fun','🤑','A funny little emergency'],
+'Truth or dare':['games','🎲','Let the game begin'],
+'Random challenge':['games','🎯','A surprise challenge awaits'],
+'Study date':['life','📚','Lock in together'],
+'Movie night':['life','🍿','Pick a movie and unwind'],
+'Appreciation':['friendship','🌻','Remind them they matter'],
+'Best friend':['friendship','🫶','For your favourite human'],
+'Thank you':['friendship','💐','Give someone their flowers'],
+'Say sorry':['friendship','🕊️','Make things right']
+};
+const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday']];
+let activeCategory='all';
+function renderGallery(){
+ const grid=$('templateGrid'),tabs=$('categoryTabs'),search=$('templateSearch');
+ tabs.innerHTML='';
+ categories.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.className='category-tab'+(activeCategory===id?' active':'');b.textContent=label;b.onclick=()=>{activeCategory=id;renderGallery()};tabs.append(b)});
+ const term=(search.value||'').toLowerCase();grid.innerHTML='';
+ const names=Object.keys(T).filter(name=>(activeCategory==='all'||templateMeta[name]?.[0]===activeCategory)&&(!term||(name+' '+(templateMeta[name]?.[2]||'')).toLowerCase().includes(term)));
+ $('templateCount').textContent=names.length+' IDEAS';
+ if(!names.length){const e=document.createElement('div');e.className='empty-templates';e.textContent='No matches. Try another search.';grid.append(e)}
+ names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';b.querySelector('.template-icon').textContent=meta[1];b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));renderGallery();$('livePreview').scrollIntoView({behavior:'smooth',block:'nearest'})};grid.append(b)});
+}
+function updateLivePreview(){
+ const f=$('f'),v=n=>f.elements[n]?.value||'';
+ $('previewFace').textContent=v('face')||'✨';
+ $('previewQuestion').textContent=(v('to')?v('to')+', ':'')+(v('q')||'Your question goes here…');
+ $('previewSub').textContent=v('sub')||'Your message will appear here.';
+ $('previewFrom').textContent='FROM '+(v('from')||'YOU').toUpperCase();
+ if(/^#[0-9a-f]{6}$/i.test(v('color')))document.documentElement.style.setProperty('--c',v('color'));
+}
+
 function maker(){
   const f=$('f'),DRAFT_KEY='make-am-draft-v1';
   for(const k in T)$('tpl').add(new Option(k));
   const fill=()=>{for(const[k,v]of Object.entries(T[$('tpl').value]))f.elements[k].value=v;$('res').hidden=true};
   const saveDraft=()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}};
   const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=v}}catch{}};
-  $('tpl').onchange=()=>{fill();saveDraft()};
-  fill();restoreDraft();
-  f.addEventListener('input',saveDraft);f.addEventListener('change',saveDraft);
+  $('tpl').onchange=()=>{fill();saveDraft();renderGallery();updateLivePreview()};
+  $('templateSearch').addEventListener('input',renderGallery);
+  fill();restoreDraft();renderGallery();updateLivePreview();
+  f.addEventListener('input',()=>{saveDraft();updateLivePreview()});f.addEventListener('change',()=>{saveDraft();updateLivePreview()});
   $('clearDraft').onclick=()=>{try{localStorage.removeItem(DRAFT_KEY)}catch{};fill();$('draftNote').textContent='Saved draft cleared.'};
   f.onsubmit=async e=>{
     e.preventDefault();
