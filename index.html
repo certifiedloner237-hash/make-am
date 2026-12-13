@@ -964,7 +964,7 @@ function view(d){
   if(wa)$('num').textContent='WhatsApp: +'+wa;else $('send').hidden=true;
   $('shareReply').addEventListener('click',async()=>{
     const reply=(s('to')?s('to')+', ':'')+(s('yes')||'I said yes')+(selectedReply?' — my choice: '+selectedReply:'')+'.';
-    const message='I responded to your Make Am invite: '+reply;
+    const message='I responded to '+(s('from')||'your')+'’s Make Am invite: '+reply;
     if(navigator.share){
       try{await navigator.share({title:'My Make Am answer',text:message});return}
       catch(error){if(error.name==='AbortError')return}
