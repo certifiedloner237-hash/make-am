@@ -879,7 +879,7 @@ function maker(){
             option.onclick=()=>{control.value=suggestion;control.dispatchEvent(new Event("input",{bubbles:true}));control.dispatchEvent(new Event("change",{bubbles:true}));options.querySelectorAll("button").forEach(x=>x.classList.toggle("pick",x===option));note.textContent="Updated ✓ You can edit it further.";};
             options.append(option);
           });
-        }catch(error){note.textContent=error.message||"AI is unavailable. Try again."}
+        }catch(error){note.textContent=error.name==="AbortError"?"AI is taking too long. Please try again.":(error.message||"AI is unavailable. Try again.")}
         finally{button.disabled=false;button.textContent="✨ Generate again"}
       };
       host.append(button,note,options);
