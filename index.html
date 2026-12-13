@@ -746,7 +746,7 @@ const T={
 ,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\\nOne celebration won’t hurt.\\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
 ,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\\nTrust the process.\\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}};
 
-const enc=async o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')};
+const enc=async o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')};
 const dec=async s=>{const base=s.replace(/-/g,'+').replace(/_/g,'/');const padded=base+'='.repeat((4-base.length%4)%4);const binary=atob(padded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))};
 
 // floating emoji particles
