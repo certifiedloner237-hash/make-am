@@ -724,6 +724,7 @@ $('shareApp').addEventListener('click',async()=>{
 
 const T={
 'Ask someone out':{q:'Will you go out with me?',sub:'No pressure (small pressure).',face:'🥺',yes:'Yes 💖',no:'No',lines:'Ah ah, where you going?\nYour finger slipped.\nThink about it small.\nEven the button don tire.',win:'I knew you would say yes!',after:'Now pick our date.',picks:'Food, Ice cream, Beach walk',color:'#d81b60'},
+'After Dark (18+)':{q:'Babe, you go dey comfortable make we get intimate?',sub:'I dey feel you, but na only if you want am too. No pressure at all.',face:'🌙',yes:'I dey open to am ❤️',no:'Not today',lines:'No wahala, your comfort come first.\nWe fit take am gently, no rush.\nI no wan make you feel pressured.',win:'Na mutual agreement dey sweet pass. ❤️',after:'Make we talk wetin we both dey comfortable with. Your yes must be genuine, and no is always okay.',picks:'Cuddle first, Kiss if you want, Talk about boundaries',color:'#b56cff'},
 'Beg for money':{q:'Abeg, send me 2k',sub:'A registered emergency. Audited by me.',face:'🙏',yes:'I go send 💸',no:'I no get',lines:'Check the other pocket.\nI saw you buy data yesterday.\nMy stomach is typing a complaint.\n"I no get" has been rejected.',win:'A legend! A philanthropist!',after:'Your name will be mentioned at my graduation.',picks:'',color:'#3f7d20'},
 'Party invite':{q:'You are coming to my party, yes?',sub:'Date, time and place go here.',face:'🎉',yes:'I dey come',no:'I busy',lines:'Busy doing what?\nThere will be food.\nI already counted you.',win:'Correct person!',after:'Come hungry.',picks:'I will bring drinks, I will bring vibes',color:'#6a3de8'},
 'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\\nI have practised this apology.\\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'},
@@ -762,6 +763,7 @@ function spawnParticles(){
 
 const templateMeta={
 'Ask someone out':['romance','💗','A little courage goes a long way'],
+'After Dark (18+)':['adult','🔞','For consenting adults only — no pressure'],
 'Secret admirer':['romance','💌','Drop a sweet little hint'],
 'Flirty dare':['romance','😏','Turn up the playful energy'],
 'Long distance':['romance','🌍','Make the miles feel smaller'],
@@ -778,7 +780,7 @@ const templateMeta={
 'Thank you':['friendship','💐','Give someone their flowers'],
 'Say sorry':['friendship','🕊️','Make things right']
 };
-const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday']];
+const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday'],['adult','🔞 18+ After Dark']];
 let activeCategory='all';
 function renderGallery(){
  const grid=$('templateGrid'),tabs=$('categoryTabs'),search=$('templateSearch');
@@ -829,7 +831,8 @@ function maker(){
   const fill=()=>{for(const[k,v]of Object.entries(T[$('tpl').value]))f.elements[k].value=v;$('res').hidden=true};
   const saveDraft=()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}};
   const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=v}}catch{}};
-  $('tpl').onchange=()=>{fill();saveDraft();renderGallery();updateLivePreview()};
+  let lastAllowedTemplate=$('tpl').value;
+  $('tpl').onchange=()=>{if($('tpl').value==='After Dark (18+)'&&!confirm('18+ section: Are you 18 or older? This template is for consenting adults only.')){$('tpl').value=lastAllowedTemplate;return}lastAllowedTemplate=$('tpl').value;fill();saveDraft();renderGallery();updateLivePreview()};
   $('templateSearch').addEventListener('input',renderGallery);
   fill();restoreDraft();renderGallery();updateLivePreview();
   f.addEventListener('input',()=>{saveDraft();updateLivePreview()});f.addEventListener('change',()=>{saveDraft();updateLivePreview()});
