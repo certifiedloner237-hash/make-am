@@ -281,6 +281,37 @@ small a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
 /* install button */
 #install{margin-bottom:12px;}
 
+/* ===== Make Am refresh ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:.82rem;font-weight:800;letter-spacing:.13em}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.22);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));font-size:1rem;letter-spacing:0}
+.brand-dot{color:var(--c)}
+.version-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:.58rem;font-weight:800;letter-spacing:.08em}
+.version-pill i{width:6px;height:6px;border-radius:50%;background:#8ee6a4;box-shadow:0 0 10px #8ee6a4}
+.hero{padding:0 2px 25px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#f2b9d3;font-size:.68rem;font-weight:800;letter-spacing:.12em;margin-bottom:13px}
+.eyebrow span{color:var(--c);font-size:1rem}
+.hero h1{font-size:clamp(2.25rem,10vw,3.25rem);line-height:1.04;letter-spacing:-.065em;margin:0 0 14px}
+.hero h1 span{background:linear-gradient(95deg,#ff8fbd,#c5a3ff 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero>p{max-width:370px;color:var(--muted);font-size:.94rem;line-height:1.65}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.hero-tags span{border:1px solid var(--border);background:rgba(255,255,255,.045);border-radius:999px;padding:6px 10px;color:rgba(255,255,255,.75);font-size:.68rem;font-weight:600}
+.card{border-radius:26px;padding:22px 18px 24px;background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:0 24px 70px rgba(0,0,0,.38)}
+#make .card:before{content:"BUILD YOUR MOMENT";display:block;color:rgba(255,255,255,.48);font-size:.65rem;font-weight:800;letter-spacing:.16em;margin:0 0 7px}
+label{font-size:.84rem;letter-spacing:.01em}
+input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0 0}
+.info-tile{border:1px solid var(--border);background:rgba(255,255,255,.045);border-radius:15px;padding:12px 9px;text-align:center}
+.info-tile b{display:block;font-size:1.15rem;margin-bottom:3px}
+.info-tile span{display:block;color:var(--muted);font-size:.65rem;line-height:1.35}
+.how-title{font-size:1rem;font-weight:800;margin:25px 2px 10px;letter-spacing:-.02em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.step{padding:12px 10px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.04)}
+.step em{display:block;color:#f2b9d3;font-style:normal;font-size:.68rem;font-weight:800;margin-bottom:5px}
+.step b{display:block;font-size:.75rem;margin-bottom:3px}
+.step span{display:block;color:var(--muted);font-size:.65rem;line-height:1.4}
+@media(max-width:360px){.version-pill{font-size:.5rem}.hero-tags span{font-size:.61rem}.step{padding:10px 7px}}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
 }
@@ -297,8 +328,13 @@ small a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
 </div>
 
 <main id="make">
-  <h1>Make your own<br>“you can’t say no” page</h1>
-  <p>Pick a style, change the words, send the link.</p>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">M</span><span>MAKE AM<span class="brand-dot">.</span></span></a><span class="version-pill"><i></i> YOUR MOMENT, YOUR RULES</span></header>
+  <section class="hero">
+    <div class="eyebrow"><span>✦</span> THE LITTLE LINK WITH BIG ENERGY</div>
+    <h1>Make them smile.<br><span>Make it happen.</span></h1>
+    <p>Turn a simple question into a moment they won't forget. Create it, share it, watch what happens.</p>
+    <div class="hero-tags"><span>✦ No sign-up</span><span>↗ Share anywhere</span><span>♡ Made for fun</span></div>
+  </section>
 
   <button id="install" type="button" class="main" hidden>Install app</button>
   <p id="ios" hidden style="color:var(--muted);margin-bottom:16px">To install on iPhone: tap Share → Add to Home Screen</p>
@@ -341,6 +377,18 @@ small a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
     </div>
   </div>
 
+  <div class="info-strip" aria-label="Make Am highlights">
+    <div class="info-tile"><b>♡</b><span>Personalised<br>messages</span></div>
+    <div class="info-tile"><b>↗</b><span>One-tap<br>sharing</span></div>
+    <div class="info-tile"><b>✦</b><span>Surprise<br>reactions</span></div>
+  </div>
+  <h2 class="how-title">Three steps. One unforgettable moment.</h2>
+  <div class="steps">
+    <div class="step"><em>01 / CREATE</em><b>Make it yours</b><span>Pick a vibe and add your own words.</span></div>
+    <div class="step"><em>02 / SHARE</em><b>Send the link</b><span>Drop it in WhatsApp or anywhere.</span></div>
+    <div class="step"><em>03 / REACT</em><b>Let the fun begin</b><span>See what they choose.</span></div>
+  </div>
+
   <small>
     Nothing is saved on a server — your words travel inside the link.<br><br>
     Made with ❤️ by <strong>Kepha</strong><br>
@@ -381,7 +429,13 @@ const T={
 'Ask someone out':{q:'Will you go out with me?',sub:'No pressure (small pressure).',face:'🥺',yes:'Yes 💖',no:'No',lines:'Ah ah, where you going?\nYour finger slipped.\nThink about it small.\nEven the button don tire.',win:'I knew you would say yes!',after:'Now pick our date.',picks:'Food, Ice cream, Beach walk',color:'#d81b60'},
 'Beg for money':{q:'Abeg, send me 2k',sub:'A registered emergency. Audited by me.',face:'🙏',yes:'I go send 💸',no:'I no get',lines:'Check the other pocket.\nI saw you buy data yesterday.\nMy stomach is typing a complaint.\n"I no get" has been rejected.',win:'A legend! A philanthropist!',after:'Your name will be mentioned at my graduation.',picks:'',color:'#3f7d20'},
 'Party invite':{q:'You are coming to my party, yes?',sub:'Date, time and place go here.',face:'🎉',yes:'I dey come',no:'I busy',lines:'Busy doing what?\nThere will be food.\nI already counted you.',win:'Correct person!',after:'Come hungry.',picks:'I will bring drinks, I will bring vibes',color:'#6a3de8'},
-'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\nI have practised this apology.\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'}};
+'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\\nI have practised this apology.\\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'},
+'Birthday surprise':{q:'Ready for your birthday surprise?',sub:'Today is all about you. No excuses, just good vibes.',face:'🎂',yes:'Let’s celebrate',no:'Maybe later',lines:'It only happens once a year.\\nCake is waiting.\\nYour birthday committee insists.',win:'Birthday star unlocked! 🎉',after:'Make a wish. The good stuff is coming.',picks:'Cake, Dinner, A little adventure',color:'#ff7a45'},
+'Secret admirer':{q:'Can I tell you something?',sub:'Someone has been smiling because of you.',face:'💌',yes:'Tell me 👀',no:'I’m shy',lines:'The suspense is part of the gift.\\nOne tiny secret.\\nYou might like what you hear.',win:'It’s you. It has always been you.',after:'Now you know. What happens next is up to us.',picks:'Coffee, A walk, Get to know each other',color:'#bd65ff'},
+'Appreciation':{q:'Can I remind you how special you are?',sub:'A little appreciation goes a long way.',face:'🌻',yes:'I’m listening',no:'You’re doing too much',lines:'Compliments are free.\\nJust accept your flowers.\\nThis message has been approved by the kindness department.',win:'You deserve every good thing.',after:'Keep being your wonderful self. Never forget that.',picks:'A hug, A sweet treat, A proper catch-up',color:'#e5a83b'},
+'Study date':{q:'Study together with me?',sub:'We can be productive… or at least try.',face:'📚',yes:'Let’s lock in',no:'I’m busy',lines:'We need an accountability partner.\\nSnacks will be provided.\\nYour future self says yes.',win:'Study squad activated!',after:'Bring your notes. I’ll bring the good energy.',picks:'Library, Coffee shop, Online study',color:'#48a9a6'},
+'Long distance':{q:'Can we make the distance feel smaller?',sub:'Different places, same team.',face:'🌍',yes:'Always ❤️',no:'Not today',lines:'One call can change the whole day.\\nI saved you a little time.\\nDistance is not stronger than effort.',win:'Same team, no matter the miles.',after:'Let’s make our next moment count.',picks:'Video call, Movie night, Plan a visit',color:'#648cff'},
+'Truth or dare':{q:'Are you brave enough to play?',sub:'One question. One dare. No backing out.',face:'🎲',yes:'Bring it on',no:'I’m scared',lines:'It’s just a little fun.\\nThe dice have spoken.\\nYou can’t leave the game now.',win:'Game on! 😈',after:'Your turn to choose the challenge.',picks:'Truth, Dare, Double or nothing',color:'#ff4f83'}};
 
 const enc=async o=>{const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=async s=>{const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
