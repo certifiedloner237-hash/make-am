@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open me 👀</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14101a">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -31,6 +34,8 @@ small{display:block;margin-top:24px;opacity:.65}
 <main id="make">
 <h1>Make your own "you can't say no" page</h1>
 <p>Pick a style, change the words, send the link.</p>
+<button id="install" type="button" class="main" hidden>Install app</button>
+<p id="ios" hidden>To install on iPhone: tap Share, then "Add to Home Screen".</p>
 <form id="f">
 <label>Style<select id="tpl"></select></label>
 <label>Your name<input name="from" maxlength="30" required></label>
@@ -131,6 +136,10 @@ no.style.top=12+Math.random()*Math.max(0,innerHeight-no.offsetHeight-24)+'px'}
 ['pointerenter','pointerdown','click'].forEach(t=>no.addEventListener(t,dodge));
 yes.onclick=win;
 }
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
+if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 
 addEventListener('hashchange',()=>location.reload());
 if(location.hash.length>1)dec(location.hash.slice(1)).then(view).catch(()=>{maker();alert('That link is broken. Ask for it again, or make your own.')});
