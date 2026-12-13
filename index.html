@@ -712,6 +712,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
     <div id="picks" style="margin:16px 0"></div>
     <p id="num" style="color:var(--muted);font-size:.9rem"></p>
     <a class="btn main" id="send">Reply on WhatsApp</a>
+    <button id="shareReply" type="button" class="utility">Share my answer ↗</button>
   </div>
     <small>
     Made with Make Am by <strong>Kepha</strong><br>
@@ -961,6 +962,22 @@ function view(d){
   const send=()=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(selectedReply?' My choice: '+selectedReply:''));
   send();
   if(wa)$('num').textContent='WhatsApp: +'+wa;else $('send').hidden=true;
+  $('shareReply').addEventListener('click',async()=>{
+    const reply=(s('to')?s('to')+', ':'')+(s('yes')||'I said yes')+(selectedReply?' — my choice: '+selectedReply:'')+'.';
+    const message='I responded to your Make Am invite: '+reply;
+    if(navigator.share){
+      try{await navigator.share({title:'My Make Am answer',text:message});return}
+      catch(error){if(error.name==='AbortError')return}
+    }
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(message);
+      else{
+        const field=document.createElement('textarea');field.value=message;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+        const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Copy unavailable');
+      }
+      $('shareReply').textContent='Answer copied ✓';
+    }catch{$('shareReply').textContent='Could not copy — please try again'}
+  });
   const aiEndpoint='https://make-am-ai.certifiedloner237.workers.dev/generate';
   const picks=$('picks');picks.innerHTML='';
   const itemColors=['#ff5c8a','#38bdf8','#a78bfa','#f59e0b','#34d399','#fb7185','#22d3ee','#c084fc'];
