@@ -713,12 +713,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
     <p id="num" style="color:var(--muted);font-size:.9rem"></p>
     <a class="btn main" id="send">Reply on WhatsApp</a>
   </div>
-  <div id="declined" hidden>
-    <div class="big">❤️</div>
-    <h1>No pressure. ❤️</h1>
-    <p>Thanks for being honest. Your comfort comes first, and there are no hard feelings.</p>
-  </div>
-  <small>
+    <small>
     Made with Make Am by <strong>Kepha</strong><br>
     <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a><br>
     Only send money to people you know.<br>
@@ -863,15 +858,35 @@ function maker(){
       button.onclick=async()=>{
         button.disabled=true;button.textContent="Generating…";note.textContent="AI is writing alternatives…";options.innerHTML="";
         try{
-          const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
           let response;
-          try{response=await fetch("https://make-am-ai.certifiedloner237.workers.dev/generate",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({
-            field,fieldLabel:labels[field],current:control.value,situation:f.elements.q.value,details:f.elements.sub.value,
-            template:$("tpl").value,recipient:f.elements.to.value,teasing:f.elements.lines.value
-          })})}finally{clearTimeout(timeout)}
+          for(let attempt=0;attempt<2;attempt++){
+            const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+            try{
+              response=await fetch("https://make-am-ai.certifiedloner237.workers.dev/generate",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({
+                field,fieldLabel:labels[field],current:control.value,situation:f.elements.q.value,details:f.elements.sub.value,
+                template:$("tpl").value,recipient:f.elements.to.value,teasing:f.elements.lines.value
+              })});
+            }catch(error){
+              if(attempt===0&&error.name!=="AbortError"){note.textContent="Connection interrupted. Retrying…";await new Promise(resolve=>setTimeout(resolve,800));continue}
+              throw error;
+            }finally{clearTimeout(timeout)}
+            if(attempt===0&&(response.status===429||response.status>=500)){
+              note.textContent="The AI service is busy. Retrying once…";
+              await new Promise(resolve=>setTimeout(resolve,900));
+              continue;
+            }
+            break;
+          }
           let data;try{data=await response.json()}catch{throw new Error("The AI service returned an unreadable response. Please try again.")}
           if(!response.ok)throw new Error(data.error||`AI service error (${response.status}). Please try again.`);
-          const suggestions=Array.isArray(data.suggestions)?data.suggestions.filter(x=>typeof x==="string"&&x.trim()).slice(0,3):[];
+          const rawSuggestions=Array.isArray(data.suggestions)?data.suggestions:[];
+          const seen=new Set();
+          const suggestions=rawSuggestions.filter(x=>{
+            if(typeof x!=="string"||!x.trim())return false;
+            const key=x.trim().toLocaleLowerCase();
+            if(seen.has(key))return false;
+            seen.add(key);return true;
+          }).slice(0,3);
           if(!suggestions.length)throw new Error("No suggestions returned. Try again.");
           note.textContent="Tap one to replace the current text.";
           suggestions.forEach(suggestion=>{
