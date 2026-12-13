@@ -33,7 +33,10 @@ body{
   position:relative;
 }
 
-/* ===== Animated background ===== */
+/* ===== Stable background: decorative motion disabled to prevent mobile rendering glitches ===== */
+.bg{display:none!important}
+.orb,.particle{display:none!important}
+.main,button.main,a.btn.main,#yes{animation:none!important}
 .bg{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
 }
@@ -937,7 +940,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 
-spawnParticles();
+// Decorative particle animation disabled for stable rendering on mobile.
 
 addEventListener('hashchange',()=>location.reload());
 if(location.hash.length>1)dec(location.hash.slice(1)).then(view).catch(()=>{maker();alert('That link is broken. Ask for it again, or make your own.')});
