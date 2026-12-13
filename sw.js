@@ -1,4 +1,4 @@
-const CACHE='make-am-v10';
+const CACHE='make-am-v11';
 const CORE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
