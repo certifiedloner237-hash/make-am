@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -783,6 +783,59 @@ body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
 
 .dock button.on:not(.dock-create){background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.22)}
 .dock button{min-width:0}
+
+/* ===== Premium recipient screen ===== */
+body.viewing{background:radial-gradient(100% 55% at 50% -5%,color-mix(in srgb,var(--c) 40%,transparent),transparent 72%),radial-gradient(80% 45% at 100% 100%,rgba(233,201,139,.14),transparent 70%),#0a0910}
+body.viewing:before{display:none}
+#view{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);padding:10px 0;justify-content:center;text-align:center}
+#view .lux{width:100%;padding:34px 22px 28px;border:1px solid transparent;border-radius:32px;
+ background:linear-gradient(170deg,#1d1a28,#0f0e17) padding-box,linear-gradient(150deg,rgba(244,219,165,.85),rgba(255,255,255,.1) 30%,rgba(255,255,255,.06) 66%,color-mix(in srgb,var(--c) 75%,transparent)) border-box;
+ box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px color-mix(in srgb,var(--c) 20%,transparent);
+ animation:lux-in .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes lux-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lux-kicker{display:block;color:#e9c98b;font-size:.6rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+#view h1,#view h2{margin:0;color:#fffaf0;font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.16;overflow-wrap:anywhere}
+#view h1{font-size:clamp(1.85rem,8.4vw,2.4rem)}
+#view h2{font-size:1.75rem}
+.lux-medal{display:grid;place-items:center;width:108px;height:108px;margin:22px auto;border:1px solid rgba(233,201,139,.55);border-radius:50%;
+ background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.22),transparent 46%),color-mix(in srgb,var(--c) 30%,#14121d);
+ box-shadow:0 0 0 8px rgba(233,201,139,.07),0 16px 40px color-mix(in srgb,var(--c) 45%,transparent),inset 0 1px 1px rgba(255,255,255,.3)}
+#view .lux-medal .big{margin:0;font-size:3.4rem;line-height:1;animation:none}
+#view #sub,#view #after{margin:14px 0 0;color:#bbb6ca;font-size:.9rem;line-height:1.7}
+.lux-sign{margin:16px 0 0;color:#e9c98b;font:italic 500 .98rem "Fraunces",Georgia,serif}
+.lux-sign:before{content:"";display:block;width:54px;height:1px;margin:0 auto 14px;background:linear-gradient(90deg,transparent,#e9c98b,transparent)}
+.lux-sign:empty,#view #sub:empty,#view #after:empty{display:none}
+#view #tease{display:inline-block;min-height:0;margin:14px 0 0;padding:9px 16px;border:1px solid rgba(233,201,139,.3);border-radius:99px;background:rgba(233,201,139,.09);color:#f6e3bb;font-size:.8rem}
+#view #tease:empty{visibility:hidden}
+
+#view .answers{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:10px;min-height:58px;margin-top:14px}
+#view .answers button{min-width:0;margin:0;padding:17px 12px;border-radius:999px;font-weight:800}
+#view #yes,#view #yes-final{border:1px solid rgba(255,255,255,.3);color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.4);
+ background:linear-gradient(180deg,rgba(255,255,255,.24),transparent 50%),linear-gradient(115deg,var(--c),color-mix(in srgb,var(--c) 55%,#6d28d9))!important;
+ box-shadow:0 14px 32px color-mix(in srgb,var(--c) 45%,transparent),inset 0 1px rgba(255,255,255,.45)!important}
+#view #no[style]{min-width:108px}
+#view #no{background:#1f1c2a;border:1px solid rgba(255,255,255,.18);color:#d9d5e6;box-shadow:none}
+
+#view #coverText{margin:12px 0 26px;color:#bbb6ca;font-size:.88rem;line-height:1.65}
+.lux-seal .glass{width:96px;height:96px;margin:26px auto 24px;border-radius:28px;font-size:3rem}
+#view button.lux-primary{display:block;width:100%;margin:0;padding:17px;border:0;border-radius:999px;background:linear-gradient(115deg,#fbecc8,#d7aa60);color:#2a1e0a;font-weight:800;box-shadow:0 14px 32px rgba(215,170,96,.3),inset 0 1px rgba(255,255,255,.8)}
+#view button.lux-ghost{display:block;width:100%;margin:10px 0 0;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:transparent;color:#bbb6ca;box-shadow:none}
+#view button.lux-primary[hidden],#view button.lux-ghost[hidden]{display:none}
+
+.lux-label{margin:24px 0 0;color:#e9c98b;font-size:.6rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+#view #done .choice-card{--item-accent:#e9c98b!important;margin:9px 0;padding:12px 12px 12px 16px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.035);box-shadow:none;transform:none;text-align:left}
+#view #done .choice-card.is-selected{border-color:#e9c98b;background:rgba(233,201,139,.13);box-shadow:0 0 0 1px #e9c98b}
+#view #done .choice-head{flex-wrap:nowrap}
+#view #done .choice-title{min-width:0;font-size:.9rem;overflow-wrap:anywhere}
+#view .choice-actions button{border-radius:99px;white-space:nowrap}
+#view .is-selected .choice-actions button{background:#e9c98b;border-color:#e9c98b;color:#2a1e0a}
+#view a#send{margin-top:18px;padding:17px;border-radius:999px;background:linear-gradient(180deg,#22c55e,#15803d)!important;color:#fff!important;font-weight:800;box-shadow:0 14px 30px rgba(34,197,94,.28),inset 0 1px rgba(255,255,255,.3)!important}
+#view a#send[hidden]{display:none}
+#view #done #shareReply{margin-top:10px;border-radius:999px}
+#view #num{margin:10px 0 0;font-size:.68rem!important}
+#view small{margin-top:22px;color:#837e94;font-size:.66rem;line-height:1.9}
+#view small a[href="./"]{display:inline-block;margin-top:12px;padding:8px 18px;border:1px solid rgba(233,201,139,.35);border-radius:99px;color:#f6e3bb;text-decoration:none}
+.m{top:-30px;border-radius:2px}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a013579437a74b58be3ee0425807de5c"}'></script>
@@ -949,21 +1002,33 @@ body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
 </main>
 
 <main id="view" hidden>
-  <div id="ask">
-    <div class="big" id="face"></div>
+  <div id="cover" class="lux" hidden>
+    <span class="lux-kicker" id="coverFor"></span>
+    <div class="lux-seal"><i id="coverIcon"></i></div>
+    <h2 id="coverTitle"></h2>
+    <p id="coverText"></p>
+    <button type="button" class="lux-primary" id="openIt">Open it ✨</button>
+    <button type="button" class="lux-ghost" id="notForMe" hidden>Not for me</button>
+  </div>
+  <div id="ask" class="lux">
+    <span class="lux-kicker">A question for you</span>
+    <div class="lux-medal"><div class="big" id="face"></div></div>
     <h1 id="q"></h1>
     <p id="sub"></p>
+    <p class="lux-sign" id="sign"></p>
     <p id="tease" aria-live="polite"></p>
     <div class="answers">
       <button class="main" id="yes"></button>
       <button id="no"></button>
     </div>
   </div>
-  <div id="done" hidden>
-    <div class="big">🥳</div>
+  <div id="done" class="lux" hidden>
+    <span class="lux-kicker">It's a yes</span>
+    <div class="lux-medal"><div class="big">🥳</div></div>
     <h1 id="win"></h1>
     <p id="after"></p>
-    <div id="picks" style="margin:16px 0"></div>
+    <p class="lux-label" id="picksLabel" hidden>Choose one</p>
+    <div id="picks" style="margin:10px 0 16px"></div>
     <p id="num" style="color:var(--muted);font-size:.9rem"></p>
     <a class="btn main" id="send">Reply on WhatsApp</a>
     <button id="shareReply" type="button" class="utility">Share my answer ↗</button>
@@ -1304,14 +1369,27 @@ function view(d){
   if(/^#[0-9a-f]{6}$/i.test(s('color')))document.documentElement.style.setProperty('--c',s('color'));
   $('face').textContent=s('face');
   $('q').textContent=(s('to')?s('to')+', ':'')+s('q');
-  $('sub').textContent=s('sub')+(s('from')?'\nFrom '+s('from'):'');
+  $('sub').textContent=s('sub');
+  $('sign').textContent=s('from')?'With love, '+s('from'):'';
+  document.body.classList.add('viewing');
+  // sealed cover before the question; After Dark links also confirm age here
+  const adult=s('tpl')==='After Dark (18+)';
+  $('coverFor').textContent=adult?'18+ · Adults only':s('to')?'For '+s('to'):'Made for you';
+  $('coverTitle').textContent=(s('from')||'Someone')+' sent you something';
+  $('coverText').textContent=adult?"This one is for consenting adults. Open it only if you're 18 or older.":"Open it when you're ready.";
+  if(adult)$('openIt').textContent="I'm 18+, open it";
+  $('notForMe').hidden=!adult;
+  paintIcon($('coverIcon'),s('tpl'),'💌');
+  $('ask').hidden=true;$('cover').hidden=false;
+  $('openIt').onclick=()=>{$('cover').hidden=true;$('ask').hidden=false;scrollTo({top:0,behavior:'instant'})};
+  $('notForMe').onclick=()=>{$('coverTitle').textContent='No problem';$('coverText').textContent='Nothing else to see here.';$('coverFor').textContent='Closed';$('openIt').hidden=true;$('notForMe').hidden=true};
   $('yes').textContent=s('yes')||'Yes';$('no').textContent=s('no')||'No';
   $('win').textContent=s('win');$('after').textContent=s('after');
   const wa=s('wa').replace(/\D/g,'');
   let selectedReply='';
   const send=()=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(selectedReply?' My choice: '+selectedReply:''));
   send();
-  if(wa)$('num').textContent='WhatsApp: +'+wa;else $('send').hidden=true;
+  if(wa)$('num').textContent='Your reply goes to +'+wa;else $('send').hidden=true;
   $('shareReply').addEventListener('click',async()=>{
     const reply=(s('to')?s('to')+', ':'')+(s('yes')||'I said yes')+(selectedReply?' — my choice: '+selectedReply:'')+'.';
     const message='I responded to '+(s('from')||'your')+'’s Make Am invite: '+reply;
@@ -1348,21 +1426,24 @@ function view(d){
     const title=document.createElement('span');title.className='choice-title';title.textContent=choice;
     const actions=document.createElement('div');actions.className='choice-actions';
     const choose=document.createElement('button');choose.type='button';choose.textContent='Choose';
-    choose.onclick=()=>{selectedReply=choice;send();picks.querySelectorAll('.choice-card').forEach(el=>el.classList.toggle('is-selected',el===card));picks.querySelectorAll('.choice-title').forEach(el=>el.classList.toggle('selected',el===title));};
+    choose.onclick=()=>{selectedReply=choice;send();picks.querySelectorAll('.choice-actions button').forEach(el=>el.textContent=el===choose?'✓ Chosen':'Choose');picks.querySelectorAll('.choice-card').forEach(el=>el.classList.toggle('is-selected',el===card));picks.querySelectorAll('.choice-title').forEach(el=>el.classList.toggle('selected',el===title));};
     card.addEventListener('click',event=>{if(event.target.closest('button'))return;choose.click();});
     actions.append(choose);head.append(title,actions);card.append(head);picks.append(card);
   });
+  $('picksLabel').hidden=!picks.children.length;
   const lines=s('lines').split(/\n|\\n/).filter(x=>x.trim()).slice(0,10);
   if(!lines.length)lines.push('Try again.');
   const no=$('no'),yes=$('yes');let n=0,last=0,won=false;
   function win(){
     if(won)return;won=true;$('ask').hidden=true;$('done').hidden=false;scrollTo(0,0);
-    for(let i=0;i<55;i++){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    for(let i=0;i<70;i++){
       const m=document.createElement('span');m.className='m';
-      m.textContent=['🎉','💖','✨','💕','🌟'][i%5];
+      m.style.background=['#e9c98b','#fff3d6','var(--c)','#ffffff','#c8a25a'][i%5];
+      m.style.width=4+Math.random()*5+'px';m.style.height=8+Math.random()*9+'px';
       m.style.left=Math.random()*100+'vw';
       m.style.animationDuration=2+Math.random()*3+'s';
-      m.style.animationDelay=Math.random()*1.8+'s';
+      m.style.animationDelay=Math.random()*1.2+'s';
       m.onanimationend=()=>m.remove();
       document.body.append(m);
     }
@@ -1381,8 +1462,13 @@ function view(d){
     $('tease').textContent=lines[n++];
     yes.style.fontSize=(1+n*.08)+'rem';
     no.style.position='fixed';no.style.margin='0';no.style.zIndex=5;
-    no.style.left=12+Math.random()*Math.max(0,innerWidth-no.offsetWidth-24)+'px';
-    no.style.top=12+Math.random()*Math.max(0,innerHeight-no.offsetHeight-24)+'px';
+    const w=no.offsetWidth,h=no.offsetHeight,avoid=[yes,$('tease')].map(el=>el.getBoundingClientRect());
+    let x,y;
+    for(let i=0;i<30;i++){
+      x=12+Math.random()*Math.max(0,innerWidth-w-24);y=12+Math.random()*Math.max(0,innerHeight-h-24);
+      if(!avoid.some(r=>x<r.right+8&&x+w>r.left-8&&y<r.bottom+8&&y+h>r.top-8))break;
+    }
+    no.style.left=x+'px';no.style.top=y+'px';
   }
   function onNoEnter(e){if(e.pointerType==='mouse')dodge(e)}
   function onNoDown(e){if(e.pointerType!=='mouse')dodge(e)}
