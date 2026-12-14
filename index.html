@@ -703,12 +703,57 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 @media(max-width:359px){.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pair{gap:8px}}
 @media(max-width:360px){.template-icon.glass{width:50px;height:50px}}
 
-\n/* Stable template switching: no fades, transforms, or scroll animation */\n.template-card,.live-preview{transition:none!important;animation:none!important}\n.template-card:hover,.template-card:active,.template-card.active{transform:none!important}\n.live-preview.is-changing{opacity:1!important;transform:none!important}\n</style>
+
+/* Stable template switching: no fades, transforms, or scroll animation */
+.template-card,.live-preview{transition:none!important;animation:none!important}
+.template-card:hover,.template-card:active,.template-card.active{transform:none!important}
+.live-preview.is-changing{opacity:1!important;transform:none!important}
+
+/* ===== In-app 18+ sheet ===== */
+.age-sheet{position:fixed;inset:auto 0 0 0;width:min(460px,100%);max-width:100%;max-height:92dvh;margin:0 auto;padding:0;overflow:auto;color:var(--text);
+ border:1px solid rgba(255,255,255,.14);border-bottom:0;border-radius:30px 30px 0 0;
+ background:radial-gradient(120% 70% at 50% 0%,rgba(139,124,255,.34),transparent 62%),#14121f;
+ box-shadow:inset 0 1px rgba(255,255,255,.18),0 -18px 50px rgba(0,0,0,.55)}
+.age-sheet[open]{animation:age-up .28s cubic-bezier(.2,.8,.2,1)}
+.age-sheet::backdrop{background:rgba(5,4,10,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.age-body{display:flex;flex-direction:column;align-items:center;padding:10px 22px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.age-handle{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.22)}
+.age-icon-wrap{position:relative;margin-top:24px}
+.age-icon-wrap .age-icon.glass{width:86px;height:86px;border-radius:25px}
+.age-badge{position:absolute;right:-13px;bottom:-7px;z-index:3;padding:4px 9px;border:2px solid #14121f;border-radius:99px;background:linear-gradient(110deg,#ff4fa3,#e0245e);color:#fff;font-size:.68rem;font-weight:800}
+.age-kicker{margin:22px 0 0;color:#c9a6ff;font-size:.64rem;font-weight:700;letter-spacing:.18em}
+.age-sheet h2{margin:7px 0 0;color:#fff;font-size:1.5rem;font-weight:800;line-height:1.2}
+.age-text{max-width:300px;margin:9px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
+.age-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.age-chips li{padding:7px 11px;border:1px solid var(--border);border-radius:99px;background:rgba(255,255,255,.05);font-size:.68rem;font-weight:600}
+.age-actions{display:grid;gap:9px;width:100%;margin:22px 0 0}
+.age-actions button{width:100%;margin:0;padding:15px;border-radius:17px;font-size:.86rem;font-weight:700}
+.age-actions .age-yes{color:#fff;background:linear-gradient(110deg,#a855f7,#7954ff 55%,#e0459b);box-shadow:inset 0 1px rgba(255,255,255,.4),0 9px 22px rgba(139,92,246,.38)}
+.age-actions .age-no{color:#dfe4ee;border:1px solid var(--border);background:rgba(255,255,255,.06);box-shadow:none}
+@keyframes age-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.age-sheet[open]{animation:none}}
+</style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a013579437a74b58be3ee0425807de5c"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+
+<!-- in-app age check for the 18+ template -->
+<dialog class="age-sheet" id="ageGate" aria-labelledby="ageTitle" aria-describedby="ageText">
+  <div class="age-body">
+    <span class="age-handle" aria-hidden="true"></span>
+    <div class="age-icon-wrap"><i class="age-icon" id="ageIcon"></i><span class="age-badge" aria-hidden="true">18+</span></div>
+    <p class="age-kicker">ADULTS ONLY</p>
+    <h2 id="ageTitle">Enter After Dark?</h2>
+    <p class="age-text" id="ageText">This vibe is for consenting adults. Confirm you're 18 or older to continue.</p>
+    <ul class="age-chips"><li>🤝 Consent first</li><li>✋ "No" is always okay</li></ul>
+    <form method="dialog" class="age-actions">
+      <button class="age-yes" value="yes">Yes, I'm 18 or older</button>
+      <button class="age-no" value="no" autofocus>Not now</button>
+    </form>
+  </div>
+</dialog>
 
 <!-- shared frosted-white fill for the glass symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -967,7 +1012,7 @@ function renderGallery(){
  const names=Object.keys(T).filter(name=>(activeCategory==='all'||templateMeta[name]?.[0]===activeCategory)&&(!term||(name+' '+(templateMeta[name]?.[2]||'')).toLowerCase().includes(term)));
  $('templateCount').textContent=names.length+' IDEAS';
  if(!names.length){const e=document.createElement('div');e.className='empty-templates';e.textContent='No matches. Try another search.';grid.append(e)}
- names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';paintIcon(b.querySelector('.template-icon'),name,meta[1]);b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));grid.querySelectorAll('.template-card').forEach(card=>card.classList.toggle('active',card.querySelector('.template-copy b')?.textContent===name))};grid.append(b)});
+ names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';paintIcon(b.querySelector('.template-icon'),name,meta[1]);b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));grid.querySelectorAll('.template-card').forEach(card=>card.classList.toggle('active',card.querySelector('.template-copy b')?.textContent===$('tpl').value))};grid.append(b)});
 }
 function updateLivePreview(){
  const f=$('f'),v=n=>f.elements[n]?.value||'';
@@ -1065,9 +1110,25 @@ function maker(){
 
   const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=k==='lines'?v.replace(/\\n/g,'\n'):v}}catch{}};
   let lastAllowedTemplate=$('tpl').value;
-  $('tpl').onchange=()=>{if($('tpl').value==='After Dark (18+)'&&!confirm('18+ section: Are you 18 or older? This template is for consenting adults only.')){$('tpl').value=lastAllowedTemplate;return}lastAllowedTemplate=$('tpl').value;fill();saveDraft();updateLivePreview()};
+  const applyTemplate=()=>{lastAllowedTemplate=$('tpl').value;fill();saveDraft();updateLivePreview()};
+  const markActiveCard=()=>document.querySelectorAll('#templateGrid .template-card').forEach(card=>card.classList.toggle('active',card.querySelector('.template-copy b')?.textContent===$('tpl').value));
+  const askAge=()=>new Promise(resolve=>{
+    const gate=$('ageGate');
+    gate.returnValue='';
+    gate.addEventListener('close',()=>resolve(gate.returnValue==='yes'),{once:true});
+    gate.showModal();
+  });
+  paintIcon($('ageIcon'),'After Dark (18+)','🌙');
+  $('ageGate').addEventListener('click',e=>{if(e.target===$('ageGate'))$('ageGate').close('no')});
+  $('tpl').onchange=async()=>{
+    const picked=$('tpl').value;
+    if(picked!=='After Dark (18+)'){applyTemplate();return}
+    $('tpl').value=lastAllowedTemplate;
+    if(!await askAge())return;
+    $('tpl').value=picked;applyTemplate();markActiveCard();
+  };
   $('templateSearch').addEventListener('input',renderGallery);
-  fill();restoreDraft();renderGallery();updateLivePreview();setupFieldAI();
+  fill();restoreDraft();lastAllowedTemplate=$('tpl').value;renderGallery();updateLivePreview();setupFieldAI();
   f.addEventListener('input',()=>{saveDraft();updateLivePreview()});f.addEventListener('change',()=>{saveDraft();updateLivePreview()});
   $('clearDraft').onclick=()=>{try{localStorage.removeItem(DRAFT_KEY)}catch{};fill();$('draftNote').textContent='Saved draft cleared.'};
   f.onsubmit=async e=>{
