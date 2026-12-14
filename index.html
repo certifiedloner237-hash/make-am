@@ -732,6 +732,57 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 .age-actions .age-no{color:#dfe4ee;border:1px solid var(--border);background:rgba(255,255,255,.06);box-shadow:none}
 @keyframes age-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.age-sheet[open]{animation:none}}
+
+/* ===== Separate screens ===== */
+body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.screen[hidden]{display:none}
+#make .topbar{margin-bottom:24px}
+.screen>small{display:block;color:#778291;font-size:.69rem;text-align:center;margin:34px 0 8px}
+.screen>small a{color:#c0c9d5}
+.screen-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 16px;padding:20px 18px;border:1px solid var(--border);border-radius:24px;
+ background:radial-gradient(130% 130% at 100% 0%,color-mix(in srgb,var(--glow) 42%,transparent),transparent 62%),#12151d}
+.screen-head h2{margin:5px 0 3px;font-size:2rem;line-height:1.05;letter-spacing:-.06em}
+.screen-head p{margin:0;color:var(--muted);font-size:.76rem}
+.head-ideas{--glow:#8b5cf6}.head-edit{--glow:#ff4fa3}.head-saved{--glow:#00d9f5}
+
+.home-start{width:100%;margin:0 0 12px;padding:16px;border-radius:15px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bento .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;min-width:0;width:100%;min-height:104px;margin:0;padding:14px;border:1px solid var(--border);border-radius:22px;color:var(--text);text-align:left;box-shadow:none;white-space:normal}
+.tile b{font-size:.95rem}
+.tile small{display:block;max-width:100%;margin:0;color:var(--muted);font-size:.66rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.bento .tile-ideas{grid-row:span 2;background:linear-gradient(165deg,#3b2475,#17112b)}
+.bento .tile-edit{background:linear-gradient(150deg,#5a1d46,#1c101d)}
+.bento .tile-saved{background:linear-gradient(150deg,#0b4854,#0d171d)}
+.tile em{font-style:normal;font-size:.55rem;font-weight:800;letter-spacing:.16em;color:#ff9dc8}
+.tile strong{font-size:2rem;line-height:1;color:#7fe9ff}
+.tile-icons{display:flex;margin:0 0 auto}
+.tile-icons .glass{width:42px;height:42px;border-radius:13px;margin-right:-9px}
+
+.quick-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick-row button.quick-pick{display:flex;flex:0 0 76px;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:76px;margin:0;padding:4px 0;border:0;background:transparent;color:var(--text);box-shadow:none;white-space:normal}
+.quick-pick .glass{width:54px;height:54px;border-radius:15px}
+.quick-pick span{font-size:.62rem;line-height:1.25;text-align:center}
+
+#make button.current-idea{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.05);color:var(--text);box-shadow:none;text-align:left}
+.current-idea .glass{width:44px;height:44px;border-radius:13px}
+.current-idea span{display:grid;gap:2px;flex:1;min-width:0}
+.current-idea b{font-size:.85rem}
+.current-idea small{margin:0;color:var(--muted);font-size:.64rem}
+.current-idea em{font-style:normal;font-size:.7rem;color:#d5a2ff}
+
+[data-screen=ideas] .template-grid{max-height:none;overflow:visible}
+[data-screen=saved] .saved-tools{margin-bottom:12px}
+[data-screen=saved] .saved-list{max-height:none;overflow:visible}
+[data-screen=saved] .saved-item{padding:13px;border-radius:19px;background:linear-gradient(150deg,#141b24,#10141b)}
+[data-screen=saved] .saved-item .saved-icon{width:44px;height:44px;border-radius:13px;flex:0 0 44px}
+[data-screen=saved] .saved-item-copy{flex:1 1 calc(100% - 56px);min-width:0;align-self:center}
+[data-screen=saved] .saved-item-copy b{overflow-wrap:anywhere}
+[data-screen=saved] .saved-empty{padding:34px 18px;border:1px dashed var(--border);border-radius:19px}
+.saved-new{margin-top:12px}
+
+.dock button.on:not(.dock-create){background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.22)}
+.dock button{min-width:0}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a013579437a74b58be3ee0425807de5c"}'></script>
@@ -774,6 +825,8 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 
 <main id="make">
   <header class="topbar"><a class="brand" href="./"><span class="brand-mark glass">M</span><span class="brand-text"><span>MAKE AM<span class="brand-dot">.</span></span><em>Your moment, your rules</em></span></a><button id="shareApp" class="share-app" type="button" aria-label="Share Make Am"><span aria-hidden="true">↗</span> Share app</button></header>
+
+  <section class="screen" data-screen="home" aria-label="Home">
   <section class="hero">
     <div class="eyebrow"><span>✦</span> THE LITTLE LINK WITH BIG ENERGY</div>
     <h1>Make them smile.<br><span>Make it happen.</span></h1>
@@ -784,15 +837,54 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
   <button id="install" type="button" class="main" hidden>Install app</button>
   <p id="ios" hidden style="color:var(--muted);margin-bottom:16px">To install on iPhone: tap Share → Add to Home Screen</p>
 
-  <div class="card">
+  <button type="button" class="main home-start" data-tab="ideas">Start creating ✨</button>
+
+  <div class="bento">
+    <button type="button" class="tile tile-ideas" data-tab="ideas"><span class="tile-icons" id="homeIcons" aria-hidden="true"></span><b>Ideas</b><small id="homeIdeas"></small></button>
+    <button type="button" class="tile tile-edit" data-tab="edit"><em>YOUR DRAFT</em><b id="homeDraftName"></b><small id="homeDraftQ"></small></button>
+    <button type="button" class="tile tile-saved" data-tab="saved"><strong id="homeSaved">0</strong><b>Saved</b><small>On this device</small></button>
+  </div>
+
+  <h2 class="how-title">Quick picks</h2>
+  <div class="quick-row" id="quickRow"></div>
+
+  <div class="info-strip" aria-label="Make Am highlights">
+    <div class="info-tile"><i class="glass info-glass" style="--a:#ff8db4;--b:#e0245e" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M32 54C17 44 8 36 8 25.5C8 17.5 14 11.5 21.5 11.5C26.5 11.5 30 14 32 18C34 14 37.5 11.5 42.5 11.5C50 11.5 56 17.5 56 25.5C56 36 47 44 32 54Z"/></svg></i><span>Personalised<br>messages</span></div>
+    <div class="info-tile"><i class="glass info-glass" style="--a:#6fe3ff;--b:#0a84d6" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="s" style="stroke-width:8" d="M17 47L46 18M23 17H47V41"/></svg></i><span>One-tap<br>sharing</span></div>
+    <div class="info-tile"><i class="glass info-glass" style="--a:#c79bff;--b:#7c3aed" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M28 10C31 25 37 31 52 34C37 37 31 43 28 58C25 43 19 37 4 34C19 31 25 25 28 10Z"/><path class="bk" d="M49 4C50.500 11 53 13.500 60 15C53 16.500 50.500 19 49 26C47.500 19 45 16.500 38 15C45 13.500 47.500 11 49 4Z"/></svg></i><span>Surprise<br>reactions</span></div>
+  </div>
+  <h2 class="how-title">Three steps. One unforgettable moment.</h2>
+  <div class="steps">
+    <div class="step"><em>01 / CREATE</em><b>Make it yours</b><span>Pick a vibe and add your own words.</span></div>
+    <div class="step"><em>02 / SHARE</em><b>Send the link</b><span>Drop it in WhatsApp or anywhere.</span></div>
+    <div class="step"><em>03 / REACT</em><b>Let the fun begin</b><span>See what they choose.</span></div>
+  </div>
+
+  <small>
+    Nothing is saved on a server — your words travel inside the link.<br><br>
+    Made with ❤️ by <strong>Kepha</strong><br>
+    <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a>
+  </small>
+  </section>
+
+  <section class="screen" data-screen="ideas" aria-labelledby="ideasTitle" hidden>
+    <div class="screen-head head-ideas"><div><span class="section-kicker">PICK YOUR VIBE</span><h2 id="ideasTitle">Ideas</h2><p>Tap one to start writing.</p></div><span class="template-count" id="templateCount"></span></div>
+    <input id="templateSearch" class="template-search" type="search" placeholder="⌕  Search ideas..." aria-label="Search templates">
+    <div class="category-tabs" id="categoryTabs" aria-label="Template categories"></div>
+    <div class="template-grid" id="templateGrid"></div>
+  </section>
+
+  <section class="screen" data-screen="edit" aria-labelledby="editTitle" hidden>
+    <div class="screen-head head-edit"><div><span class="section-kicker">MAKE IT PERSONAL</span><h2 id="editTitle">Edit</h2><p>Your words, your colours.</p></div></div>
+    <button type="button" class="current-idea" data-tab="ideas"><i id="currentIcon"></i><span><b id="currentName"></b><small>Current idea</small></span><em>Change ›</em></button>
+    <div class="card">
     <form id="f">
-      <div class="builder-head"><div><span class="section-kicker">01 / PICK YOUR VIBE</span><h2>What are we making?</h2><p>Choose a starting point. Make it yours.</p></div><span class="template-count" id="templateCount"></span></div>
-      <div class="category-tabs" id="categoryTabs" aria-label="Template categories"></div>
-      <input id="templateSearch" class="template-search" type="search" placeholder="⌕  Search ideas..." aria-label="Search templates">
-      <div class="template-grid" id="templateGrid"></div>
+      
+      
+      
       <select id="tpl" name="tpl" hidden aria-hidden="true"></select>
       <div class="live-preview" id="livePreview"><div class="preview-top"><span>LIVE PREVIEW</span><span class="preview-dot"></span></div><div class="preview-emoji" id="previewFace">🥺</div><strong id="previewQuestion">Your question goes here…</strong><p id="previewSub">Your message will appear here.</p><span class="preview-from" id="previewFrom">FROM YOU</span></div>
-      <div class="section-kicker form-kicker">02 / MAKE IT PERSONAL</div>
+      
       <div class="pair">
         <label>Your name<input name="from" maxlength="30" required></label>
         <label>Their name<input name="to" maxlength="30"></label>
@@ -836,34 +928,22 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
       <button id="saveCreation" type="button" class="utility">☆ Save this creation</button>
     </div>
     <div class="draft-row"><p id="draftNote" role="status" aria-live="polite">Your unfinished form is saved only on this device.</p><button id="clearDraft" class="utility" type="button">Clear draft</button></div>
-    <section class="saved-section" aria-labelledby="savedTitle"><div class="saved-head"><div><span class="section-kicker">03 / YOUR LIBRARY</span><h3 id="savedTitle">My Creations</h3></div><span id="savedCount">0 saved</span></div>
-      <input id="savedSearch" class="template-search" type="search" placeholder="⌕  Search your creations..." aria-label="Search saved creations">
-      <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option></select><span id="savedHint">Stored on this device</span></div>
-      <div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div></section>
-  </div>
+    </div>
+  </section>
 
-  <div class="info-strip" aria-label="Make Am highlights">
-    <div class="info-tile"><i class="glass info-glass" style="--a:#ff8db4;--b:#e0245e" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M32 54C17 44 8 36 8 25.5C8 17.5 14 11.5 21.5 11.5C26.5 11.5 30 14 32 18C34 14 37.5 11.5 42.5 11.5C50 11.5 56 17.5 56 25.5C56 36 47 44 32 54Z"/></svg></i><span>Personalised<br>messages</span></div>
-    <div class="info-tile"><i class="glass info-glass" style="--a:#6fe3ff;--b:#0a84d6" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="s" style="stroke-width:8" d="M17 47L46 18M23 17H47V41"/></svg></i><span>One-tap<br>sharing</span></div>
-    <div class="info-tile"><i class="glass info-glass" style="--a:#c79bff;--b:#7c3aed" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M28 10C31 25 37 31 52 34C37 37 31 43 28 58C25 43 19 37 4 34C19 31 25 25 28 10Z"/><path class="bk" d="M49 4C50.500 11 53 13.500 60 15C53 16.500 50.500 19 49 26C47.500 19 45 16.500 38 15C45 13.500 47.500 11 49 4Z"/></svg></i><span>Surprise<br>reactions</span></div>
-  </div>
-  <h2 class="how-title">Three steps. One unforgettable moment.</h2>
-  <div class="steps">
-    <div class="step"><em>01 / CREATE</em><b>Make it yours</b><span>Pick a vibe and add your own words.</span></div>
-    <div class="step"><em>02 / SHARE</em><b>Send the link</b><span>Drop it in WhatsApp or anywhere.</span></div>
-    <div class="step"><em>03 / REACT</em><b>Let the fun begin</b><span>See what they choose.</span></div>
-  </div>
+  <section class="screen" data-screen="saved" aria-labelledby="savedTitle" hidden>
+    <div class="screen-head head-saved"><div><span class="section-kicker">YOUR LIBRARY</span><h2 id="savedTitle">Saved</h2><p>Stored only on this device.</p></div><span class="template-count" id="savedCount">0 saved</span></div>
+    <input id="savedSearch" class="template-search" type="search" placeholder="⌕  Search your creations..." aria-label="Search saved creations">
+    <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option></select></div>
+    <div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div>
+    <button type="button" class="utility saved-new" data-tab="ideas">+ Make a new one</button>
+  </section>
 
-  <small>
-    Nothing is saved on a server — your words travel inside the link.<br><br>
-    Made with ❤️ by <strong>Kepha</strong><br>
-    <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a>
-  </small>
-
-  <nav class="dock" aria-label="Quick actions">
-    <button type="button" data-go=".builder-head"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Ideas</button>
-    <button type="button" data-go=".form-kicker"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16ZM14 7l3 3"/></svg>Edit</button>
-    <button type="button" data-go=".saved-section"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Saved</button>
+  <nav class="dock" aria-label="Screens">
+    <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></svg>Home</button>
+    <button type="button" data-tab="ideas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Ideas</button>
+    <button type="button" data-tab="edit"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16ZM14 7l3 3"/></svg>Edit</button>
+    <button type="button" data-tab="saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Saved</button>
     <button type="button" class="dock-create">Create ✨</button>
   </nav>
 </main>
@@ -1041,11 +1121,12 @@ function maker(){
       const title=document.createElement('b');title.textContent=item.title||'Untitled creation';
       const date=document.createElement('small');date.textContent=(item.template||'Custom creation')+' · '+(item.date||'Saved on this device');
       copy.append(title,date);
+      const icon=document.createElement('i');icon.className='saved-icon';paintIcon(icon,item.template,'✨');
       const open=document.createElement('button');open.type='button';open.className='saved-open';open.textContent='Open';open.onclick=()=>location.href=item.url;
       const rename=document.createElement('button');rename.type='button';rename.className='saved-action';rename.textContent='Rename';rename.onclick=()=>{const next=prompt('Name this creation:',item.title||'');if(next===null||!next.trim())return;const all=getSaved(),entry=all.find(x=>x.url===item.url);if(entry){entry.title=next.trim().slice(0,90);putSaved(all);renderSaved()}};
       const copyLink=document.createElement('button');copyLink.type='button';copyLink.className='saved-action';copyLink.textContent='Copy';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(item.url);copyLink.textContent='Copied ✓'}catch{copyLink.textContent='Hold link to copy'}};
       const del=document.createElement('button');del.type='button';del.className='saved-delete';del.textContent='×';del.setAttribute('aria-label','Delete '+(item.title||'saved creation'));del.onclick=()=>{if(!confirm('Delete this saved creation?'))return;putSaved(getSaved().filter(x=>x.url!==item.url));renderSaved()};
-      row.append(copy,open,rename,copyLink,del);list.append(row);
+      row.append(icon,copy,open,rename,copyLink,del);list.append(row);
     });
   };
   $('savedSearch').addEventListener('input',renderSaved);
@@ -1110,6 +1191,33 @@ function maker(){
 
   const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=k==='lines'?v.replace(/\\n/g,'\n'):v}}catch{}};
   let lastAllowedTemplate=$('tpl').value;
+  const QUICK=['Ask someone out','Birthday surprise','Say sorry','Movie night','Secret admirer','Beg for money'];
+  const pickTemplate=name=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'))};
+  const paintCurrent=()=>{const name=$('tpl').value,icon=$('currentIcon');icon.className='';icon.textContent='';paintIcon(icon,name,templateMeta[name]?.[1]||'✨');$('currentName').textContent=name};
+  const updateHome=()=>{$('homeIdeas').textContent=Object.keys(T).length+' vibes to pick from';$('homeDraftName').textContent=$('tpl').value;$('homeDraftQ').textContent=f.elements.q.value;$('homeSaved').textContent=getSaved().length};
+  const setupHome=()=>{
+    QUICK.filter(name=>T[name]).forEach((name,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='quick-pick';
+      const icon=document.createElement('i');paintIcon(icon,name,templateMeta[name]?.[1]||'✨');
+      const label=document.createElement('span');label.textContent=name;
+      b.append(icon,label);b.onclick=()=>pickTemplate(name);$('quickRow').append(b);
+      if(i<3){const mini=document.createElement('i');paintIcon(mini,name,templateMeta[name]?.[1]||'✨');$('homeIcons').append(mini)}
+    });
+  };
+  let current='home';
+  const show=(name,push=true)=>{
+    const screens=[...document.querySelectorAll('#make .screen')];
+    if(!screens.some(x=>x.dataset.screen===name))name='home';
+    const moved=name!==current;
+    if(moved){document.activeElement?.blur();document.querySelector('.dock').classList.remove('away')}
+    screens.forEach(x=>x.hidden=x.dataset.screen!==name);
+    document.querySelectorAll('.dock [data-tab]').forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    if(push&&moved)history.pushState({screen:name},'');
+    current=name;
+    if(name==='home')updateHome();
+    if(name==='edit')paintCurrent();
+    if(moved)scrollTo({top:0,behavior:'instant'});
+  };
   const applyTemplate=()=>{lastAllowedTemplate=$('tpl').value;fill();saveDraft();updateLivePreview()};
   const markActiveCard=()=>document.querySelectorAll('#templateGrid .template-card').forEach(card=>card.classList.toggle('active',card.querySelector('.template-copy b')?.textContent===$('tpl').value));
   const askAge=()=>new Promise(resolve=>{
@@ -1122,10 +1230,11 @@ function maker(){
   $('ageGate').addEventListener('click',e=>{if(e.target===$('ageGate'))$('ageGate').close('no')});
   $('tpl').onchange=async()=>{
     const picked=$('tpl').value;
-    if(picked!=='After Dark (18+)'){applyTemplate();return}
+    if(picked===lastAllowedTemplate){show('edit');return}
+    if(picked!=='After Dark (18+)'){applyTemplate();show('edit');return}
     $('tpl').value=lastAllowedTemplate;
     if(!await askAge())return;
-    $('tpl').value=picked;applyTemplate();markActiveCard();
+    $('tpl').value=picked;applyTemplate();markActiveCard();show('edit');
   };
   $('templateSearch').addEventListener('input',renderGallery);
   fill();restoreDraft();lastAllowedTemplate=$('tpl').value;renderGallery();updateLivePreview();setupFieldAI();
@@ -1160,10 +1269,17 @@ function maker(){
   updateLivePreview();
   f.addEventListener('invalid',e=>{const fold=e.target.closest('details');if(fold)fold.open=true},true);
   const dock=document.querySelector('.dock'),typing='input:not([type=color]),textarea,select';
-  dock.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
-  dock.querySelector('.dock-create').onclick=()=>f.requestSubmit();
+  document.querySelectorAll('#make [data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+  dock.querySelector('.dock-create').onclick=()=>{show('edit');f.requestSubmit()};
+  addEventListener('popstate',e=>{if($('ageGate').open)$('ageGate').close('no');show(e.state?.screen||'home',false)});
+  setupHome();
+  // a reload or Back from an opened creation returns to the same screen
+  const start=history.state?.screen||'home';
+  history.replaceState({screen:start},'');
+  show(start,false);
   document.addEventListener('focusin',e=>{if(e.target.matches(typing)&&!e.target.readOnly)dock.classList.add('away')});
   document.addEventListener('focusout',()=>dock.classList.remove('away'));
+  if(window.visualViewport){let tall=visualViewport.height;visualViewport.addEventListener('resize',()=>{const h=visualViewport.height;if(h-tall>150&&document.activeElement?.matches(typing))document.activeElement.blur();tall=h})}
   const copyText=async(value)=>{
     try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}}catch{}
     try{$('link').value=value;$('link').focus();$('link').select();$('link').setSelectionRange(0,value.length);return document.execCommand('copy')}catch{return false}
