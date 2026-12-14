@@ -369,14 +369,10 @@ input,select,textarea{border-radius:13px;background:rgba(5,4,9,.48)}
 .preview-from{display:block;margin-top:10px;font-size:.56rem;letter-spacing:.1em;color:#f2b9d3;font-weight:800}
 .form-kicker{margin:8px 0 2px}
 .empty-templates{grid-column:1/-1;text-align:center;padding:18px;color:var(--muted);font-size:.75rem}
-/* Calm, consistent transitions when switching templates */
-@keyframes templateEnter{from{opacity:0;transform:translate3d(0,7px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-@keyframes previewSwap{0%{opacity:.35;transform:translate3d(0,9px,0) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
-.template-grid.is-refreshing .template-card{animation:templateEnter .26s cubic-bezier(.2,.75,.25,1) both}
-.live-preview.is-changing{animation:previewSwap .38s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform}
-.template-card.active .template-icon{animation:templatePick .32s cubic-bezier(.2,.8,.25,1.25) both}
-@keyframes templatePick{0%{transform:scale(.92)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.template-grid.is-refreshing .template-card,.live-preview.is-changing,.template-card.active .template-icon{animation:none!important}}
+/* Lightweight transition only on the preview; template grid stays stable */
+.live-preview{transition:opacity .16s ease,transform .16s ease}
+.live-preview.is-changing{opacity:.68;transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){.live-preview{transition:none!important}}
 @media(max-width:360px){.template-grid{gap:7px}.template-card{padding:10px 7px;gap:7px}.template-icon{width:31px;height:31px}}
 
 
@@ -962,13 +958,6 @@ function paintIcon(el,name,fallback){
  el.innerHTML='<svg viewBox="0 0 64 64">'+art[2]+'</svg>';
 }
 let activeCategory='all';
-function animateTemplateChange(){
- const preview=$('livePreview');
- preview.classList.remove('is-changing');
- void preview.offsetWidth;
- preview.classList.add('is-changing');
- preview.addEventListener('animationend',()=>preview.classList.remove('is-changing'),{once:true});
-}
 function renderGallery(){
  const grid=$('templateGrid'),tabs=$('categoryTabs'),search=$('templateSearch');
  grid.classList.remove('is-refreshing');
@@ -978,9 +967,7 @@ function renderGallery(){
  const names=Object.keys(T).filter(name=>(activeCategory==='all'||templateMeta[name]?.[0]===activeCategory)&&(!term||(name+' '+(templateMeta[name]?.[2]||'')).toLowerCase().includes(term)));
  $('templateCount').textContent=names.length+' IDEAS';
  if(!names.length){const e=document.createElement('div');e.className='empty-templates';e.textContent='No matches. Try another search.';grid.append(e)}
- names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';paintIcon(b.querySelector('.template-icon'),name,meta[1]);b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));renderGallery();animateTemplateChange();$('livePreview').scrollIntoView({behavior:'smooth',block:'nearest'})};grid.append(b)});
- grid.classList.add('is-refreshing');
- window.setTimeout(()=>grid.classList.remove('is-refreshing'),340);
+ names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';paintIcon(b.querySelector('.template-icon'),name,meta[1]);b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));renderGallery();const preview=$('livePreview');preview.classList.add('is-changing');requestAnimationFrame(()=>preview.classList.remove('is-changing'));$('livePreview').scrollIntoView({behavior:'smooth',block:'nearest'})};grid.append(b)});
 }
 function updateLivePreview(){
  const f=$('f'),v=n=>f.elements[n]?.value||'';
