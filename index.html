@@ -597,12 +597,62 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
  .template-card,.saved-item,.step,.info-tile,.category-tab{transition:none!important}
 }
 
+/* ===== Liquid glass icons ===== */
+.glass{
+ --a:#ff8db4;--b:#e0245e;
+ position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 auto;
+ overflow:hidden;border:0;border-radius:28%;font-style:normal;color:#fff;
+ background:
+  radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),transparent 55%),
+  radial-gradient(95% 70% at 85% 108%,rgba(255,255,255,.38),transparent 62%),
+  linear-gradient(160deg,var(--a),var(--b));
+ box-shadow:
+  inset 0 0 8px rgba(255,255,255,.34),
+  inset 0 -2px 3px rgba(255,255,255,.26),
+  0 7px 15px color-mix(in srgb,var(--b) 38%,transparent),
+  0 2px 4px rgba(0,0,0,.35);
+}
+/* bright rim where the light catches the edge */
+.glass::before{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;padding:1.2px;
+ background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.22) 32%,rgba(255,255,255,.06) 62%,rgba(255,255,255,.82));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* glossy shine across the top */
+.glass::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;left:7%;right:7%;top:4%;height:42%;
+ border-radius:45% 45% 50% 50% / 60% 60% 40% 40%;
+ background:linear-gradient(rgba(255,255,255,.46),rgba(255,255,255,.03));
+}
+.glass svg{width:70%;height:70%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(35,5,45,.32))}
+.glass svg .f{fill:url(#glassFill);stroke:#fff;stroke-width:.9}
+.glass svg .bk{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.75);stroke-width:.9}
+.glass svg .s{fill:none;stroke:url(#glassFill);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.glass svg .c{fill:var(--b)}
+.glass svg .cs{fill:none;stroke:var(--b);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.glass svg text{fill:var(--b);font:800 15px "Plus Jakarta Sans",system-ui,sans-serif;text-anchor:middle}
+.template-icon.glass{width:46px;height:46px;border-radius:13px;background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),transparent 55%),radial-gradient(95% 70% at 85% 108%,rgba(255,255,255,.38),transparent 62%),linear-gradient(160deg,var(--a),var(--b))}
+.template-copy b,.template-copy small{white-space:normal;line-height:1.3}
+.brand-mark.glass{--a:#ff86b8;--b:#d81b60;border:0;border-radius:12px;font-size:1.05rem;text-shadow:0 1px 3px rgba(60,0,30,.45);background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 0 8px rgba(255,255,255,.34),0 7px 16px rgba(216,27,96,.4)}
+.info-glass{width:42px;height:42px;margin:0 auto 9px}
+@media(max-width:360px){.template-icon.glass{width:38px;height:38px}}
+
 </style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a013579437a74b58be3ee0425807de5c"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+
+<!-- shared frosted-white fill for the glass symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="glassFill" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="58">
+    <stop offset="0" stop-color="#fff"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity=".95"/>
+    <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+  </linearGradient>
+</svg>
 
 <!-- Animated background -->
 <div class="bg" aria-hidden="true">
@@ -613,7 +663,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 </div>
 
 <main id="make">
-  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">M</span><span>MAKE AM<span class="brand-dot">.</span></span></a><button id="shareApp" class="share-app" type="button" aria-label="Share Make Am"><span aria-hidden="true">↗</span> Share app</button><span class="version-pill"><i></i> YOUR MOMENT, YOUR RULES</span></header>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark glass">M</span><span>MAKE AM<span class="brand-dot">.</span></span></a><button id="shareApp" class="share-app" type="button" aria-label="Share Make Am"><span aria-hidden="true">↗</span> Share app</button><span class="version-pill"><i></i> YOUR MOMENT, YOUR RULES</span></header>
   <section class="hero">
     <div class="eyebrow"><span>✦</span> THE LITTLE LINK WITH BIG ENERGY</div>
     <h1>Make them smile.<br><span>Make it happen.</span></h1>
@@ -676,9 +726,9 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
   </div>
 
   <div class="info-strip" aria-label="Make Am highlights">
-    <div class="info-tile"><b>♡</b><span>Personalised<br>messages</span></div>
-    <div class="info-tile"><b>↗</b><span>One-tap<br>sharing</span></div>
-    <div class="info-tile"><b>✦</b><span>Surprise<br>reactions</span></div>
+    <div class="info-tile"><i class="glass info-glass" style="--a:#ff8db4;--b:#e0245e" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M32 54C17 44 8 36 8 25.5C8 17.5 14 11.5 21.5 11.5C26.5 11.5 30 14 32 18C34 14 37.5 11.5 42.5 11.5C50 11.5 56 17.5 56 25.5C56 36 47 44 32 54Z"/></svg></i><span>Personalised<br>messages</span></div>
+    <div class="info-tile"><i class="glass info-glass" style="--a:#6fe3ff;--b:#0a84d6" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="s" style="stroke-width:8" d="M17 47L46 18M23 17H47V41"/></svg></i><span>One-tap<br>sharing</span></div>
+    <div class="info-tile"><i class="glass info-glass" style="--a:#c79bff;--b:#7c3aed" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="f" d="M28 10C31 25 37 31 52 34C37 37 31 43 28 58C25 43 19 37 4 34C19 31 25 25 28 10Z"/><path class="bk" d="M49 4C50.500 11 53 13.500 60 15C53 16.500 50.500 19 49 26C47.500 19 45 16.500 38 15C45 13.500 47.500 11 49 4Z"/></svg></i><span>Surprise<br>reactions</span></div>
   </div>
   <h2 class="how-title">Three steps. One unforgettable moment.</h2>
   <div class="steps">
@@ -798,6 +848,36 @@ const templateMeta={
 'Say sorry':['friendship','🕊️','Make things right']
 };
 const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday'],['adult','🔞 18+ After Dark']];
+const HEART='M32 54C17 44 8 36 8 25.5C8 17.5 14 11.5 21.5 11.5C26.5 11.5 30 14 32 18C34 14 37.5 11.5 42.5 11.5C50 11.5 56 17.5 56 25.5C56 36 47 44 32 54Z';
+/* Glass icon for each template: [top colour, bottom colour, symbol] */
+const glassIcons={
+'Ask someone out':['#ff8db4','#e0245e',`<path class="bk" d="${HEART}" transform="translate(9 -5) rotate(12 32 32)"/><path class="f" d="${HEART}" transform="translate(-2 4) scale(.96)"/>`],
+'Make it official':['#ffd873','#e58608',`<circle class="s" cx="32" cy="40" r="15"/><path class="f" d="M22 17L27 9H37L42 17L32 28Z"/><path class="cs" style="stroke-width:1.800" d="M22 17H42"/>`],
+'Talking stage':['#c79bff','#7c3aed',`<path class="bk" d="M26 7h24a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8v7l-9-7H26a8 8 0 0 1-8-8V15a8 8 0 0 1 8-8Z"/><path class="f" d="M14 22h25a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H24l-12 8v-9a8 8 0 0 1-6-8V30a8 8 0 0 1 8-8Z"/><circle class="c" cx="17" cy="37" r="3.200"/><circle class="c" cx="27" cy="37" r="3.200"/><circle class="c" cx="37" cy="37" r="3.200"/>`],
+'Link up':['#6fe3ff','#0a84d6',`<ellipse class="bk" cx="32" cy="55" rx="17" ry="5"/><path class="f" d="M32 55C32 55 13 37 13 24.500C13 14 21.500 6 32 6s19 8 19 18.500C51 37 32 55 32 55Z"/><circle class="c" cx="32" cy="25" r="7.500"/>`],
+'After Dark (18+)':['#8b7cff','#2b1a6e',`<path class="f" d="M32 8A24 24 0 1 0 55 45A20.500 20.500 0 0 1 32 8Z"/><path class="bk" d="M47 9c1.200 6 3 8 9 9-6 1.200-7.800 3-9 9-1.200-6-3-7.800-9-9 6-1 7.800-3 9-9Z"/>`],
+'Secret admirer':['#dc95ff','#8b2be2',`<rect class="f" x="7" y="15" width="50" height="35" rx="8"/><path class="cs" d="M10 20L32 36L54 20"/><path class="c" d="${HEART}" transform="translate(22 30) scale(.31)"/>`],
+'Flirty dare':['#ffb35c','#ee2b45',`<path class="f" d="M34 5c1 11 19 18 19 34a21 20 0 0 1-42 0c0-8 4-14 9-18 0 5 2 8 6 9-3-10 1-19 8-25Z"/><path class="c" opacity=".55" d="M33 33c1 6 9 9 9 16a10 9 0 0 1-20 0c0-6 7-8 11-16Z"/>`],
+'Long distance':['#7cc4ff','#2f55d4',`<circle class="f" cx="32" cy="32" r="24"/><ellipse class="cs" cx="32" cy="32" rx="11" ry="23"/><path class="cs" d="M9 32H55M13 20H51M13 44H51"/>`],
+'Birthday surprise':['#ffab7a','#ee4b2b',`<path class="f" d="M10 34a7 7 0 0 1 7-7h30a7 7 0 0 1 7 7v18a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z"/><path class="cs" style="stroke-width:4" d="M11 39q5.250 7 10.500 0t10.500 0t10.500 0t10.500 0"/><rect class="f" x="29.500" y="15" width="5" height="13" rx="2"/><path class="f" d="M32 3c3 4 5 6 5 8.500a5 4.500 0 0 1-10 0C27 9 29 7 32 3Z"/>`],
+'Party invite':['#ad90ff','#5b30d6',`<ellipse class="bk" cx="42" cy="22" rx="14" ry="17"/><path class="s" style="stroke-width:2" d="M25 43c-5 6 4 9-1 16M42 39c4 7-6 11-1 18"/><ellipse class="f" cx="25" cy="24" rx="16" ry="19"/><path class="f" d="M25 41l-4 6h8Z"/>`],
+'Graduation':['#8f9fff','#3a37b5',`<path class="bk" d="M15 29v15c4 6 10 9 17 9s13-3 17-9V29L32 37Z"/><path class="f" d="M32 10L61 24L32 38L3 24Z"/><path class="s" style="stroke-width:3" d="M53 29V46"/><circle class="f" cx="53" cy="49" r="4"/>`],
+'Beg for money':['#72e88c','#0f8443',`<rect class="bk" x="11" y="12" width="48" height="29" rx="6" transform="rotate(10 35 26)"/><rect class="f" x="5" y="23" width="52" height="31" rx="7"/><circle class="cs" cx="31" cy="38.500" r="11.500" style="stroke-width:2"/><text x="31" y="44">2k</text>`],
+'Truth or dare':['#ff7ab0','#a91e74',`<rect class="bk" x="29" y="6" width="28" height="28" rx="7" transform="rotate(16 43 20)"/><g transform="rotate(-10 27 39)"><rect class="f" x="9" y="21" width="36" height="36" rx="9"/><circle class="c" cx="18" cy="30" r="3.600"/><circle class="c" cx="36" cy="30" r="3.600"/><circle class="c" cx="27" cy="39" r="3.600"/><circle class="c" cx="18" cy="48" r="3.600"/><circle class="c" cx="36" cy="48" r="3.600"/></g>`],
+'Random challenge':['#ff938a','#cf1f2c',`<circle class="bk" cx="32" cy="32" r="26"/><circle class="s" cx="32" cy="32" r="17"/><circle class="f" cx="32" cy="32" r="7"/>`],
+'Study date':['#62e3d5','#0c807a',`<path class="f" d="M32 17C26 11 17 10 6 12v37c11-2 20-1 26 5 6-6 15-7 26-5V12c-11-2-20-1-26 5Z"/><path class="cs" d="M32 18V52"/><path class="cs" style="stroke-width:2.200" d="M12 22q8-1 13 2M12 31q8-1 13 2M39 24q5-3 13-2M39 33q5-3 13-2"/>`],
+'Movie night':['#ff7676','#b5183f',`<circle class="bk" cx="19" cy="22" r="9"/><circle class="bk" cx="45" cy="22" r="9"/><circle class="f" cx="26" cy="17" r="9"/><circle class="f" cx="39" cy="16" r="9.500"/><circle class="f" cx="32" cy="23" r="9"/><path class="f" d="M12 26H52L46 56a3 3 0 0 1-3 2H21a3 3 0 0 1-3-2Z"/><path class="cs" style="stroke-width:5" d="M22 31L25 53M32 31V53M42 31L39 53"/>`],
+'Appreciation':['#ffd862','#ee8400',[0,45,90,135,180,225,270,315].map(r=>`<ellipse class="${r%90?'bk':'f'}" cx="32" cy="15" rx="7.500" ry="12" transform="rotate(${r} 32 32)"/>`).join('')+`<circle class="f" cx="32" cy="32" r="12"/><circle class="c" cx="32" cy="32" r="7.500"/>`],
+'Best friend':['#ffc870','#e8600f',`<circle class="bk" cx="42" cy="19" r="10"/><path class="bk" d="M27 50c0-11 6-18 15-18s18 7 18 18Z"/><circle class="f" cx="23" cy="24" r="11.500"/><path class="f" d="M4 56c0-12 8-19 19-19s19 7 19 19Z"/>`],
+'Thank you':['#80e6ac','#0b8f86',`<path class="s" style="stroke-width:4" d="M32 20C24 4 10 10 18 18C22 21 28 20 32 20C36 20 42 21 46 18C54 10 40 4 32 20Z"/><rect class="f" x="11" y="30" width="42" height="27" rx="5"/><rect class="f" x="7" y="20" width="50" height="12" rx="4"/><path class="cs" style="stroke-width:5;stroke-linecap:butt" d="M32 20V57"/>`],
+'Say sorry':['#97c8ff','#2460de',`<rect class="bk" x="4" y="22" width="56" height="20" rx="10" transform="rotate(45 32 32)"/><g transform="rotate(-45 32 32)"><rect class="f" x="3" y="21" width="58" height="22" rx="11"/><rect class="cs" x="22" y="23" width="20" height="18" rx="3" style="stroke-width:1.800"/><circle class="c" cx="28" cy="28" r="2.200"/><circle class="c" cx="36" cy="28" r="2.200"/><circle class="c" cx="28" cy="36" r="2.200"/><circle class="c" cx="36" cy="36" r="2.200"/></g>`]
+};
+function paintIcon(el,name,fallback){
+ const art=glassIcons[name];el.classList.add('glass');el.setAttribute('aria-hidden','true');
+ if(!art){el.textContent=fallback;return}
+ el.style.setProperty('--a',art[0]);el.style.setProperty('--b',art[1]);
+ el.innerHTML='<svg viewBox="0 0 64 64">'+art[2]+'</svg>';
+}
 let activeCategory='all';
 function renderGallery(){
  const grid=$('templateGrid'),tabs=$('categoryTabs'),search=$('templateSearch');
@@ -807,7 +887,7 @@ function renderGallery(){
  const names=Object.keys(T).filter(name=>(activeCategory==='all'||templateMeta[name]?.[0]===activeCategory)&&(!term||(name+' '+(templateMeta[name]?.[2]||'')).toLowerCase().includes(term)));
  $('templateCount').textContent=names.length+' IDEAS';
  if(!names.length){const e=document.createElement('div');e.className='empty-templates';e.textContent='No matches. Try another search.';grid.append(e)}
- names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';b.querySelector('.template-icon').textContent=meta[1];b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));renderGallery();$('livePreview').scrollIntoView({behavior:'smooth',block:'nearest'})};grid.append(b)});
+ names.forEach(name=>{const meta=templateMeta[name]||['fun','✨','Make it your own'];const b=document.createElement('button');b.type='button';b.className='template-card'+($('tpl').value===name?' active':'');b.innerHTML='<span class="template-icon"></span><span class="template-copy"><b></b><small></small></span>';paintIcon(b.querySelector('.template-icon'),name,meta[1]);b.querySelector('b').textContent=name;b.querySelector('small').textContent=meta[2];b.onclick=()=>{$('tpl').value=name;$('tpl').dispatchEvent(new Event('change'));renderGallery();$('livePreview').scrollIntoView({behavior:'smooth',block:'nearest'})};grid.append(b)});
 }
 function updateLivePreview(){
  const f=$('f'),v=n=>f.elements[n]?.value||'';
