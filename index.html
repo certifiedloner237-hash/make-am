@@ -638,6 +638,67 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 .info-glass{width:42px;height:42px;margin:0 auto 9px}
 @media(max-width:360px){.template-icon.glass{width:38px;height:38px}}
 
+/* ===== Layout refresh: aligned header, icon grid, folds, glass dock ===== */
+.topbar{flex-wrap:nowrap}
+.brand-text{display:grid;gap:1px}
+.brand-text em{font-style:normal;font-size:.58rem;font-weight:600;letter-spacing:.05em;color:var(--muted)}
+#make .card:before{display:none}
+.category-tabs{padding-right:34px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+.template-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 3px}
+.template-card{flex-direction:column;justify-content:flex-start;align-items:center;gap:7px;min-height:0;padding:8px 1px 6px;text-align:center;background:transparent;border-color:transparent;overflow:visible}
+.template-icon.glass{width:54px;height:54px;border-radius:15px}
+.template-copy{width:100%}
+.template-copy b{font-size:.63rem;line-height:1.25}
+.template-copy small{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pair>label{margin-top:14px;min-width:0}
+.fold{margin-top:14px;padding:0 13px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.03)}
+.fold[open]{padding-bottom:14px}
+.fold summary{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:12px 0;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";grid-column:2;grid-row:1/3;font-size:1.3rem;color:#d5a2ff}
+.fold[open] summary::after{content:"−"}
+.fold summary b{grid-column:1;font-size:.8rem}
+.fold summary small{grid-column:1;margin:0;font-size:.64rem}
+.field-title{margin-top:17px;font-size:.76rem;font-weight:600;color:#cbd2dc}
+.colour-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:9px}
+.swatch{width:29px;height:29px;margin:0;padding:0;border-radius:50%;background:var(--s);box-shadow:inset 0 2px 5px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.2),0 3px 8px rgba(0,0,0,.35)}
+.swatch.on{outline:2px solid #fff;outline-offset:2px}
+.colour-row input[type=color]{width:44px;height:34px;margin:0;padding:3px}
+.field-ai{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:6px}
+.field-ai button{margin:0;padding:6px 11px;border-radius:999px;border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.13);color:#e2c6ff;box-shadow:none;font-size:.65rem}
+.field-ai-note{font-size:.65rem;font-weight:500;color:var(--muted)}
+.field-ai-note:empty,.field-ai-options:empty{display:none}
+.field-ai-options{display:grid;gap:6px;width:100%}
+.field-ai .field-ai-option{justify-content:flex-start;width:100%;border-radius:11px;text-align:left;white-space:normal;color:var(--text);background:rgba(255,255,255,.07);border-color:var(--border)}
+.field-ai .field-ai-option.pick{border-color:#a855f7;background:rgba(168,85,247,.22)}
+#res{margin-top:18px}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.res-actions button,.res-actions a.btn{width:100%;margin:0;padding:13px 8px;border-radius:13px;text-align:center}
+#shareStatus{grid-column:1/-1;margin:0}
+.draft-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.draft-row #draftNote{margin:0;font-size:.64rem}
+.draft-row #clearDraft{flex:0 0 auto;width:auto;margin:0;padding:8px 10px;font-size:.64rem}
+.answers{display:flex;justify-content:center;gap:12px}
+.answers button,#view .answers button{flex:0 1 150px;min-width:112px;margin:0;padding:16px 10px;line-height:1.25}
+#done .btn{display:flex;width:100%;margin:12px 0 0}
+#done .utility{width:100%;min-width:0;margin:10px 0 0;padding:14px}
+#done .choice-card{margin:8px 0;padding:10px 10px 10px 14px}
+#view .choice-actions button{min-width:0;margin:0;padding:9px 16px;font-size:.75rem}
+#make{padding-bottom:80px}
+.builder-head,.form-kicker,.saved-section,#livePreview{scroll-margin:16px 0 96px}
+.dock{position:fixed;z-index:15;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:min(430px,calc(100% - 24px));padding:6px;border:1px solid rgba(255,255,255,.17);border-radius:26px;background:rgba(34,34,52,.66);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px rgba(255,255,255,.22),inset 0 -1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5);transition:opacity .18s}
+.dock.away{opacity:0;pointer-events:none}
+.dock button{flex:1;flex-direction:column;gap:2px;margin:0;padding:7px 4px;border-radius:19px;background:transparent;color:#dfe4ee;box-shadow:none;font-size:.6rem}
+.dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock .dock-create{flex:1.5;flex-direction:row;align-self:stretch;color:#fff;background:linear-gradient(110deg,#a855f7,#7954ff 48%,#00c8e8);box-shadow:inset 0 1px rgba(255,255,255,.45);font-size:.76rem}
+#f>label{margin-top:16px}
+.colour-row{flex-wrap:nowrap;gap:6px}
+.swatch{flex:0 1 27px;min-width:0;width:27px;height:auto;aspect-ratio:1}
+.colour-row input[type=color]{flex:0 0 40px;width:40px}
+@media(max-width:359px){.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pair{gap:8px}}
+@media(max-width:360px){.template-icon.glass{width:50px;height:50px}}
+
 </style>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a013579437a74b58be3ee0425807de5c"}'></script>
@@ -663,7 +724,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 </div>
 
 <main id="make">
-  <header class="topbar"><a class="brand" href="./"><span class="brand-mark glass">M</span><span>MAKE AM<span class="brand-dot">.</span></span></a><button id="shareApp" class="share-app" type="button" aria-label="Share Make Am"><span aria-hidden="true">↗</span> Share app</button><span class="version-pill"><i></i> YOUR MOMENT, YOUR RULES</span></header>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark glass">M</span><span class="brand-text"><span>MAKE AM<span class="brand-dot">.</span></span><em>Your moment, your rules</em></span></a><button id="shareApp" class="share-app" type="button" aria-label="Share Make Am"><span aria-hidden="true">↗</span> Share app</button></header>
   <section class="hero">
     <div class="eyebrow"><span>✦</span> THE LITTLE LINK WITH BIG ENERGY</div>
     <h1>Make them smile.<br><span>Make it happen.</span></h1>
@@ -683,46 +744,53 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
       <select id="tpl" name="tpl" hidden aria-hidden="true"></select>
       <div class="live-preview" id="livePreview"><div class="preview-top"><span>LIVE PREVIEW</span><span class="preview-dot"></span></div><div class="preview-emoji" id="previewFace">🥺</div><strong id="previewQuestion">Your question goes here…</strong><p id="previewSub">Your message will appear here.</p><span class="preview-from" id="previewFrom">FROM YOU</span></div>
       <div class="section-kicker form-kicker">02 / MAKE IT PERSONAL</div>
-      <label>Your name<input name="from" maxlength="30" required></label>
-      <label>Their name<input name="to" maxlength="30"></label>
+      <div class="pair">
+        <label>Your name<input name="from" maxlength="30" required></label>
+        <label>Their name<input name="to" maxlength="30"></label>
+      </div>
       <label>Your question<input name="q" maxlength="120" required><span class="field-ai" data-ai-field="q"></span></label>
       <label>Extra message<textarea name="sub" maxlength="300"></textarea><span class="field-ai" data-ai-field="sub"></span></label>
       <label>Emoji<input name="face" maxlength="8"></label>
-      <label>Yes button<input name="yes" maxlength="30" required><span class="field-ai" data-ai-field="yes"></span></label>
-      <label>No button<input name="no" maxlength="30" required><span class="field-ai" data-ai-field="no"></span></label>
-      <label>Teasing lines when they press No <small style="display:inline;opacity:.7">(one per line)</small>
-        <textarea name="lines" maxlength="600"></textarea><span class="field-ai" data-ai-field="lines"></span>
-      </label>
-      <label>Title after yes<input name="win" maxlength="80" required><span class="field-ai" data-ai-field="win"></span></label>
-      <label>Message after yes<textarea name="after" maxlength="300"></textarea><span class="field-ai" data-ai-field="after"></span></label>
-      <label>Choices after yes <small style="display:inline;opacity:.7">(optional, commas)</small>
-        <input name="picks" maxlength="150"><span class="field-ai" data-ai-field="picks"></span>
-      </label>
-      <label>WhatsApp number <small style="display:inline;opacity:.7">(+237 …)</small>
+      <label>WhatsApp number <small style="display:inline;opacity:.7">(so they can reply)</small>
         <input name="wa" inputmode="tel" maxlength="20" placeholder="+237 6XX XXX XXX">
       </label>
-      <label>Colour<input name="color" type="color"></label>
+      <div class="field-title">Colour</div>
+      <div class="colour-row"><input name="color" type="color" aria-label="Custom colour"></div>
+      <details class="fold"><summary><b>Buttons &amp; teasing</b><small>What Yes and No say</small></summary>
+        <div class="pair">
+          <label>Yes button<input name="yes" maxlength="30" required><span class="field-ai" data-ai-field="yes"></span></label>
+          <label>No button<input name="no" maxlength="30" required><span class="field-ai" data-ai-field="no"></span></label>
+        </div>
+        <label>Teasing lines when they press No <small style="display:inline;opacity:.7">(one per line)</small>
+          <textarea name="lines" maxlength="600"></textarea><span class="field-ai" data-ai-field="lines"></span>
+        </label>
+      </details>
+      <details class="fold"><summary><b>After they say yes</b><small>Title, message and choices</small></summary>
+        <label>Title after yes<input name="win" maxlength="80" required><span class="field-ai" data-ai-field="win"></span></label>
+        <label>Message after yes<textarea name="after" maxlength="300"></textarea><span class="field-ai" data-ai-field="after"></span></label>
+        <label>Choices after yes <small style="display:inline;opacity:.7">(optional, commas)</small>
+          <input name="picks" maxlength="150"><span class="field-ai" data-ai-field="picks"></span>
+        </label>
+      </details>
 
-      <button class="main" style="width:100%;margin-top:22px;padding:16px">Create my link ✨</button>
+      <button class="main" style="width:100%;margin-top:18px;padding:16px">Create my link ✨</button>
     </form>
-    <button id="clearDraft" class="utility" type="button">Clear saved draft</button>
+    <div id="res" hidden>
+      <label>Your link<input id="link" readonly></label>
+      <div class="res-actions">
+        <button id="shareAny" type="button" class="share-any">Share anywhere ↗</button>
+        <a class="btn" id="share" target="_blank" rel="noopener">WhatsApp</a>
+        <button id="copy" type="button">Copy link</button>
+        <a class="btn" id="try" target="_blank" rel="noopener">Preview</a>
+        <span id="shareStatus" role="status" aria-live="polite"></span>
+      </div>
+      <button id="saveCreation" type="button" class="utility">☆ Save this creation</button>
+    </div>
+    <div class="draft-row"><p id="draftNote" role="status" aria-live="polite">Your unfinished form is saved only on this device.</p><button id="clearDraft" class="utility" type="button">Clear draft</button></div>
     <section class="saved-section" aria-labelledby="savedTitle"><div class="saved-head"><div><span class="section-kicker">03 / YOUR LIBRARY</span><h3 id="savedTitle">My Creations</h3></div><span id="savedCount">0 saved</span></div>
       <input id="savedSearch" class="template-search" type="search" placeholder="⌕  Search your creations..." aria-label="Search saved creations">
       <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option></select><span id="savedHint">Stored on this device</span></div>
       <div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div></section>
-    <p id="draftNote" role="status" aria-live="polite">Your unfinished form is saved only on this device.</p>
-
-    <div id="res" hidden>
-      <button id="saveCreation" type="button" class="utility">☆ Save this creation</button>
-      <label>Your link<input id="link" readonly></label>
-      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">
-        <button id="copy" type="button">Copy link</button>
-        <button id="shareAny" type="button" class="share-any">Share anywhere ↗</button>
-         <a class="btn" id="share" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" id="try" target="_blank" rel="noopener">Preview</a>
-         <span id="shareStatus" role="status" aria-live="polite"></span>
-      </div>
-    </div>
   </div>
 
   <div class="info-strip" aria-label="Make Am highlights">
@@ -742,6 +810,13 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
     Made with ❤️ by <strong>Kepha</strong><br>
     <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a>
   </small>
+
+  <nav class="dock" aria-label="Quick actions">
+    <button type="button" data-go=".builder-head"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Ideas</button>
+    <button type="button" data-go=".form-kicker"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16ZM14 7l3 3"/></svg>Edit</button>
+    <button type="button" data-go=".saved-section"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Saved</button>
+    <button type="button" class="dock-create">Create ✨</button>
+  </nav>
 </main>
 
 <main id="view" hidden>
@@ -750,7 +825,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
     <h1 id="q"></h1>
     <p id="sub"></p>
     <p id="tease" aria-live="polite"></p>
-    <div>
+    <div class="answers">
       <button class="main" id="yes"></button>
       <button id="no"></button>
     </div>
@@ -788,22 +863,22 @@ const T={
 'After Dark (18+)':{q:'Omo can we knack?',sub:'I dey feel you, but na only if you want am too. No pressure at all.',face:'🌙',yes:'I dey open to am ❤️',no:'Not today',lines:'No wahala, your comfort come first.\nWe fit take am gently, no rush.\nI no wan make you feel pressured.',win:'Na mutual agreement dey sweet pass. ❤️',after:'Make we talk wetin we both dey comfortable with. Your yes must be genuine, and no is always okay.',picks:'Cuddle first, Kiss if you want, Talk about boundaries',color:'#b56cff'},
 'Beg for money':{q:'Abeg, send me 2k',sub:'A registered emergency. Audited by me.',face:'🙏',yes:'I go send 💸',no:'I no get',lines:'Check the other pocket.\nI saw you buy data yesterday.\nMy stomach is typing a complaint.\n"I no get" has been rejected.',win:'A legend! A philanthropist!',after:'Your name will be mentioned at my graduation.',picks:'',color:'#3f7d20'},
 'Party invite':{q:'You are coming to my party, yes?',sub:'Date, time and place go here.',face:'🎉',yes:'I dey come',no:'I busy',lines:'Busy doing what?\nThere will be food.\nI already counted you.',win:'Correct person!',after:'Come hungry.',picks:'I will bring drinks, I will bring vibes',color:'#6a3de8'},
-'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\\nI have practised this apology.\\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'},
-'Birthday surprise':{q:'Ready for your birthday surprise?',sub:'Today is all about you. No excuses, just good vibes.',face:'🎂',yes:'Let’s celebrate',no:'Maybe later',lines:'It only happens once a year.\\nCake is waiting.\\nYour birthday committee insists.',win:'Birthday star unlocked! 🎉',after:'Make a wish. The good stuff is coming.',picks:'Cake, Dinner, A little adventure',color:'#ff7a45'},
-'Secret admirer':{q:'Can I tell you something?',sub:'Someone has been smiling because of you.',face:'💌',yes:'Tell me 👀',no:'I’m shy',lines:'The suspense is part of the gift.\\nOne tiny secret.\\nYou might like what you hear.',win:'It’s you. It has always been you.',after:'Now you know. What happens next is up to us.',picks:'Coffee, A walk, Get to know each other',color:'#bd65ff'},
-'Appreciation':{q:'Can I remind you how special you are?',sub:'A little appreciation goes a long way.',face:'🌻',yes:'I’m listening',no:'You’re doing too much',lines:'Compliments are free.\\nJust accept your flowers.\\nThis message has been approved by the kindness department.',win:'You deserve every good thing.',after:'Keep being your wonderful self. Never forget that.',picks:'A hug, A sweet treat, A proper catch-up',color:'#e5a83b'},
-'Study date':{q:'Study together with me?',sub:'We can be productive… or at least try.',face:'📚',yes:'Let’s lock in',no:'I’m busy',lines:'We need an accountability partner.\\nSnacks will be provided.\\nYour future self says yes.',win:'Study squad activated!',after:'Bring your notes. I’ll bring the good energy.',picks:'Library, Coffee shop, Online study',color:'#48a9a6'},
-'Long distance':{q:'Can we make the distance feel smaller?',sub:'Different places, same team.',face:'🌍',yes:'Always ❤️',no:'Not today',lines:'One call can change the whole day.\\nI saved you a little time.\\nDistance is not stronger than effort.',win:'Same team, no matter the miles.',after:'Let’s make our next moment count.',picks:'Video call, Movie night, Plan a visit',color:'#648cff'},
-'Truth or dare':{q:'Are you brave enough to play?',sub:'One question. One dare. No backing out.',face:'🎲',yes:'Bring it on',no:'I’m scared',lines:'It’s just a little fun.\\nThe dice have spoken.\\nYou can’t leave the game now.',win:'Game on! 😈',after:'Your turn to choose the challenge.',picks:'Truth, Dare, Double or nothing',color:'#ff4f83'},
-'Flirty dare':{q:'I dare you to make my day interesting. Deal?',sub:'You know this could get fun.',face:'😏',yes:'I accept',no:'I’m innocent',lines:'Innocent people don’t click this link.\\nThe dare is very reasonable.\\nDon’t leave me hanging.',win:'I like your energy! 🔥',after:'Your first mission: make me smile.',picks:'Send a voice note, Pick a song, Ask me anything',color:'#ff4f83'}
-,'Movie night':{q:'Movie night with me?',sub:'You pick the movie, I’ll bring the snacks.',face:'🍿',yes:'I’m in',no:'Not tonight',lines:'The snacks are getting lonely.\\nOne movie. Zero pressure.\\nI already saved you a seat.',win:'Movie night secured!',after:'Now let’s agree on what to watch.',picks:'Comedy, Romance, Action, Your choice',color:'#648cff'}
-,'Best friend':{q:'You know you’re stuck with me, right?',sub:'Official best-friend contract. Lifetime subscription.',face:'🫶',yes:'Obviously',no:'Let me think',lines:'Too late, the paperwork is done.\\nOur friendship has no cancellation fee.\\nI know too many of your secrets.',win:'Bestie status confirmed!',after:'More memories, more madness, more us.',picks:'Food run, Long call, Random adventure',color:'#e5a83b'}
-,'Thank you':{q:'Can I say a proper thank you?',sub:'You made a difference, and I noticed.',face:'💐',yes:'Of course',no:'You don’t have to',lines:'I really mean it.\\nLet me appreciate you small.\\nKindness deserves to be celebrated.',win:'You deserve your flowers.',after:'Thank you for being you. It means more than you know.',picks:'A hug, A treat, A heartfelt message',color:'#48a9a6'}
-,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\\nOne celebration won’t hurt.\\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
-,'Make it official':{q:'Can we make this official?',sub:'No games, no guessing. I genuinely want to see where this goes. ❤️',face:'💍',yes:'Let’s do this ❤️',no:'I need time',lines:'I had to shoot my shot. 😅\\nNo rush, take your time.\\nWhatever your answer, I respect it.',win:'New chapter unlocked! 💖',after:'Let’s build something honest, one day at a time.',picks:'Our first date, Set some boundaries, Take it slow',color:'#ff5c9a'}
-,'Talking stage':{q:'So… are we taking this somewhere?',sub:'I like our vibe. Just checking if you feel it too. 👀',face:'👀',yes:'I’m feeling you',no:'Let’s just vibe',lines:'I had to ask. 😂\\nNo pressure, I can read the room.\\nYour honesty is safe with me.',win:'The plot is plotting! 💗',after:'Let’s see where this goes, without forcing anything.',picks:'A proper date, More calls, Keep getting to know each other',color:'#c084fc'}
-,'Link up':{q:'You free to link up with me?',sub:'Good vibes, good company. We can plan something simple.',face:'📍',yes:'I’m down',no:'Not this time',lines:'I know outside is calling. 😂\\nWe can pick another day.\\nNo wahala, your schedule comes first.',win:'Link-up confirmed! 🎉',after:'Let’s agree on a time and place.',picks:'Food spot, Movie, Walk and gist',color:'#38bdf8'}
-,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\\nTrust the process.\\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}};
+'Say sorry':{q:'Will you forgive me?',sub:'I messed up and I know it.',face:'😔',yes:'I forgive you',no:'Not yet',lines:'I understand. But look at this face.\nI have practised this apology.\nSmall forgiveness, please.',win:'Thank you 🙏🏾',after:'I will do better.',picks:'',color:'#1565c0'},
+'Birthday surprise':{q:'Ready for your birthday surprise?',sub:'Today is all about you. No excuses, just good vibes.',face:'🎂',yes:'Let’s celebrate',no:'Maybe later',lines:'It only happens once a year.\nCake is waiting.\nYour birthday committee insists.',win:'Birthday star unlocked! 🎉',after:'Make a wish. The good stuff is coming.',picks:'Cake, Dinner, A little adventure',color:'#ff7a45'},
+'Secret admirer':{q:'Can I tell you something?',sub:'Someone has been smiling because of you.',face:'💌',yes:'Tell me 👀',no:'I’m shy',lines:'The suspense is part of the gift.\nOne tiny secret.\nYou might like what you hear.',win:'It’s you. It has always been you.',after:'Now you know. What happens next is up to us.',picks:'Coffee, A walk, Get to know each other',color:'#bd65ff'},
+'Appreciation':{q:'Can I remind you how special you are?',sub:'A little appreciation goes a long way.',face:'🌻',yes:'I’m listening',no:'You’re doing too much',lines:'Compliments are free.\nJust accept your flowers.\nThis message has been approved by the kindness department.',win:'You deserve every good thing.',after:'Keep being your wonderful self. Never forget that.',picks:'A hug, A sweet treat, A proper catch-up',color:'#e5a83b'},
+'Study date':{q:'Study together with me?',sub:'We can be productive… or at least try.',face:'📚',yes:'Let’s lock in',no:'I’m busy',lines:'We need an accountability partner.\nSnacks will be provided.\nYour future self says yes.',win:'Study squad activated!',after:'Bring your notes. I’ll bring the good energy.',picks:'Library, Coffee shop, Online study',color:'#48a9a6'},
+'Long distance':{q:'Can we make the distance feel smaller?',sub:'Different places, same team.',face:'🌍',yes:'Always ❤️',no:'Not today',lines:'One call can change the whole day.\nI saved you a little time.\nDistance is not stronger than effort.',win:'Same team, no matter the miles.',after:'Let’s make our next moment count.',picks:'Video call, Movie night, Plan a visit',color:'#648cff'},
+'Truth or dare':{q:'Are you brave enough to play?',sub:'One question. One dare. No backing out.',face:'🎲',yes:'Bring it on',no:'I’m scared',lines:'It’s just a little fun.\nThe dice have spoken.\nYou can’t leave the game now.',win:'Game on! 😈',after:'Your turn to choose the challenge.',picks:'Truth, Dare, Double or nothing',color:'#ff4f83'},
+'Flirty dare':{q:'I dare you to make my day interesting. Deal?',sub:'You know this could get fun.',face:'😏',yes:'I accept',no:'I’m innocent',lines:'Innocent people don’t click this link.\nThe dare is very reasonable.\nDon’t leave me hanging.',win:'I like your energy! 🔥',after:'Your first mission: make me smile.',picks:'Send a voice note, Pick a song, Ask me anything',color:'#ff4f83'}
+,'Movie night':{q:'Movie night with me?',sub:'You pick the movie, I’ll bring the snacks.',face:'🍿',yes:'I’m in',no:'Not tonight',lines:'The snacks are getting lonely.\nOne movie. Zero pressure.\nI already saved you a seat.',win:'Movie night secured!',after:'Now let’s agree on what to watch.',picks:'Comedy, Romance, Action, Your choice',color:'#648cff'}
+,'Best friend':{q:'You know you’re stuck with me, right?',sub:'Official best-friend contract. Lifetime subscription.',face:'🫶',yes:'Obviously',no:'Let me think',lines:'Too late, the paperwork is done.\nOur friendship has no cancellation fee.\nI know too many of your secrets.',win:'Bestie status confirmed!',after:'More memories, more madness, more us.',picks:'Food run, Long call, Random adventure',color:'#e5a83b'}
+,'Thank you':{q:'Can I say a proper thank you?',sub:'You made a difference, and I noticed.',face:'💐',yes:'Of course',no:'You don’t have to',lines:'I really mean it.\nLet me appreciate you small.\nKindness deserves to be celebrated.',win:'You deserve your flowers.',after:'Thank you for being you. It means more than you know.',picks:'A hug, A treat, A heartfelt message',color:'#48a9a6'}
+,'Graduation':{q:'Ready to celebrate this big achievement?',sub:'The hard work deserves a proper celebration.',face:'🎓',yes:'Let’s go!',no:'I’m tired',lines:'You made it this far.\nOne celebration won’t hurt.\nThe graduate deserves some enjoyment.',win:'Big achievement unlocked! 🎉',after:'Here’s to everything coming next.',picks:'Dinner, Photoshoot, A little party',color:'#8b70ed'}
+,'Make it official':{q:'Can we make this official?',sub:'No games, no guessing. I genuinely want to see where this goes. ❤️',face:'💍',yes:'Let’s do this ❤️',no:'I need time',lines:'I had to shoot my shot. 😅\nNo rush, take your time.\nWhatever your answer, I respect it.',win:'New chapter unlocked! 💖',after:'Let’s build something honest, one day at a time.',picks:'Our first date, Set some boundaries, Take it slow',color:'#ff5c9a'}
+,'Talking stage':{q:'So… are we taking this somewhere?',sub:'I like our vibe. Just checking if you feel it too. 👀',face:'👀',yes:'I’m feeling you',no:'Let’s just vibe',lines:'I had to ask. 😂\nNo pressure, I can read the room.\nYour honesty is safe with me.',win:'The plot is plotting! 💗',after:'Let’s see where this goes, without forcing anything.',picks:'A proper date, More calls, Keep getting to know each other',color:'#c084fc'}
+,'Link up':{q:'You free to link up with me?',sub:'Good vibes, good company. We can plan something simple.',face:'📍',yes:'I’m down',no:'Not this time',lines:'I know outside is calling. 😂\nWe can pick another day.\nNo wahala, your schedule comes first.',win:'Link-up confirmed! 🎉',after:'Let’s agree on a time and place.',picks:'Food spot, Movie, Walk and gist',color:'#38bdf8'}
+,'Random challenge':{q:'Are you up for a random challenge?',sub:'No overthinking. Just good energy.',face:'🎯',yes:'Challenge me',no:'I need details',lines:'That’s the whole point.\nTrust the process.\nYou only live once.',win:'Challenge accepted!',after:'Your challenge is to do something kind today.',picks:'Make someone laugh, Give a compliment, Try something new',color:'#3f7d20'}};
 
 const enc=async o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')};
 const dec=async s=>{const base=s.replace(/-/g,'+').replace(/_/g,'/');const padded=base+'='.repeat((4-base.length%4)%4);const binary=atob(padded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));try{return JSON.parse(new TextDecoder().decode(bytes))}catch{if(typeof DecompressionStream==='undefined')throw new Error('This is an older link format. Please ask the sender to create and share a fresh link.');return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}};
@@ -881,8 +956,8 @@ function paintIcon(el,name,fallback){
 let activeCategory='all';
 function renderGallery(){
  const grid=$('templateGrid'),tabs=$('categoryTabs'),search=$('templateSearch');
- tabs.innerHTML='';
- categories.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.className='category-tab'+(activeCategory===id?' active':'');b.textContent=label;b.onclick=()=>{activeCategory=id;renderGallery()};tabs.append(b)});
+ const tabX=tabs.scrollLeft;tabs.innerHTML='';
+ categories.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.className='category-tab'+(activeCategory===id?' active':'');b.textContent=label;b.onclick=()=>{activeCategory=id;renderGallery()};tabs.append(b)});tabs.scrollLeft=tabX;
  const term=(search.value||'').toLowerCase();grid.innerHTML='';
  const names=Object.keys(T).filter(name=>(activeCategory==='all'||templateMeta[name]?.[0]===activeCategory)&&(!term||(name+' '+(templateMeta[name]?.[2]||'')).toLowerCase().includes(term)));
  $('templateCount').textContent=names.length+' IDEAS';
@@ -896,6 +971,7 @@ function updateLivePreview(){
  $('previewSub').textContent=v('sub')||'Your message will appear here.';
  $('previewFrom').textContent='FROM '+(v('from')||'YOU').toUpperCase();
  if(/^#[0-9a-f]{6}$/i.test(v('color')))document.documentElement.style.setProperty('--c',v('color'));
+ document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('on',x.dataset.c===v('color').toLowerCase()));
 }
 
 function maker(){
@@ -916,7 +992,7 @@ function maker(){
       const date=document.createElement('small');date.textContent=(item.template||'Custom creation')+' · '+(item.date||'Saved on this device');
       copy.append(title,date);
       const open=document.createElement('button');open.type='button';open.className='saved-open';open.textContent='Open';open.onclick=()=>location.href=item.url;
-      const rename=document.createElement('button');rename.type='button';rename.className='saved-action';rename.textContent='Edit';rename.onclick=()=>{const next=prompt('Name this creation:',item.title||'');if(next===null||!next.trim())return;const all=getSaved(),entry=all.find(x=>x.url===item.url);if(entry){entry.title=next.trim().slice(0,90);putSaved(all);renderSaved()}};
+      const rename=document.createElement('button');rename.type='button';rename.className='saved-action';rename.textContent='Rename';rename.onclick=()=>{const next=prompt('Name this creation:',item.title||'');if(next===null||!next.trim())return;const all=getSaved(),entry=all.find(x=>x.url===item.url);if(entry){entry.title=next.trim().slice(0,90);putSaved(all);renderSaved()}};
       const copyLink=document.createElement('button');copyLink.type='button';copyLink.className='saved-action';copyLink.textContent='Copy';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(item.url);copyLink.textContent='Copied ✓'}catch{copyLink.textContent='Hold link to copy'}};
       const del=document.createElement('button');del.type='button';del.className='saved-delete';del.textContent='×';del.setAttribute('aria-label','Delete '+(item.title||'saved creation'));del.onclick=()=>{if(!confirm('Delete this saved creation?'))return;putSaved(getSaved().filter(x=>x.url!==item.url));renderSaved()};
       row.append(copy,open,rename,copyLink,del);list.append(row);
@@ -933,11 +1009,11 @@ function maker(){
       const field=host.dataset.aiField,control=f.elements[field];
       if(!control)return;
       host.className="field-ai";
-      const button=document.createElement("button");button.type="button";button.textContent="✨ Generate with AI";
-      const note=document.createElement("span");note.className="field-ai-note";note.textContent="Create fresh wording for this field";
+      const button=document.createElement("button");button.type="button";button.textContent="✨ AI ideas";
+      const note=document.createElement("span");note.className="field-ai-note";
       const options=document.createElement("div");options.className="field-ai-options";
       button.onclick=async()=>{
-        button.disabled=true;button.textContent="Generating…";note.textContent="AI is writing alternatives…";options.innerHTML="";
+        button.disabled=true;button.textContent="Writing…";note.textContent="AI is writing alternatives…";options.innerHTML="";
         try{
           let response;
           for(let attempt=0;attempt<2;attempt++){
@@ -976,13 +1052,13 @@ function maker(){
             options.append(option);
           });
         }catch(error){note.textContent=error.name==="AbortError"?"AI is taking too long. Please try again.":(error.message||"AI is unavailable. Try again.")}
-        finally{button.disabled=false;button.textContent="✨ Generate again"}
+        finally{button.disabled=false;button.textContent="✨ More ideas"}
       };
       host.append(button,note,options);
     });
   };
 
-  const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=v}}catch{}};
+  const restoreDraft=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d)for(const[k,v]of Object.entries(d)){if(f.elements[k])f.elements[k].value=k==='lines'?v.replace(/\\n/g,'\n'):v}}catch{}};
   let lastAllowedTemplate=$('tpl').value;
   $('tpl').onchange=()=>{if($('tpl').value==='After Dark (18+)'&&!confirm('18+ section: Are you 18 or older? This template is for consenting adults only.')){$('tpl').value=lastAllowedTemplate;return}lastAllowedTemplate=$('tpl').value;fill();saveDraft();renderGallery();updateLivePreview()};
   $('templateSearch').addEventListener('input',renderGallery);
@@ -1010,6 +1086,18 @@ function maker(){
     if(putSaved(items)){$('saveCreation').textContent='Saved ✓';renderSaved()}else $('saveCreation').textContent='Storage full';
   };
   renderSaved();
+  ['#d81b60','#ff5c9a','#ff7a45','#e5a83b','#3f7d20','#48a9a6','#648cff','#b56cff'].forEach(colour=>{
+    const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.c=colour;b.style.setProperty('--s',colour);b.setAttribute('aria-label','Colour '+colour);
+    b.onclick=()=>{f.elements.color.value=colour;f.elements.color.dispatchEvent(new Event('input',{bubbles:true}))};
+    f.elements.color.before(b);
+  });
+  updateLivePreview();
+  f.addEventListener('invalid',e=>{const fold=e.target.closest('details');if(fold)fold.open=true},true);
+  const dock=document.querySelector('.dock'),typing='input:not([type=color]),textarea,select';
+  dock.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
+  dock.querySelector('.dock-create').onclick=()=>f.requestSubmit();
+  document.addEventListener('focusin',e=>{if(e.target.matches(typing)&&!e.target.readOnly)dock.classList.add('away')});
+  document.addEventListener('focusout',()=>dock.classList.remove('away'));
   const copyText=async(value)=>{
     try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}}catch{}
     try{$('link').value=value;$('link').focus();$('link').select();$('link').setSelectionRange(0,value.length);return document.execCommand('copy')}catch{return false}
@@ -1082,7 +1170,7 @@ function view(d){
     card.addEventListener('click',event=>{if(event.target.closest('button'))return;choose.click();});
     actions.append(choose);head.append(title,actions);card.append(head);picks.append(card);
   });
-  const lines=s('lines').split('\n').filter(x=>x.trim()).slice(0,10);
+  const lines=s('lines').split(/\n|\\n/).filter(x=>x.trim()).slice(0,10);
   if(!lines.length)lines.push('Try again.');
   const no=$('no'),yes=$('yes');let n=0,last=0,won=false;
   function win(){
