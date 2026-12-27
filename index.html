@@ -674,7 +674,7 @@ button:focus-visible,a.btn:focus-visible,.template-card:focus-visible,.category-
 .field-ai-note{font-size:.65rem;font-weight:500;color:var(--muted)}
 .field-ai-note:empty,.field-ai-options:empty{display:none}
 .field-ai-options{display:grid;gap:6px;width:100%}
-.field-ai .field-ai-option{justify-content:flex-start;width:100%;border-radius:11px;text-align:left;white-space:normal;color:var(--text);background:rgba(255,255,255,.07);border-color:var(--border)}
+.field-ai .field-ai-option{justify-content:flex-start;width:100%;border-radius:11px;text-align:left;white-space:pre-line;color:var(--text);background:rgba(255,255,255,.07);border-color:var(--border)}
 .field-ai .field-ai-option.pick{border-color:#a855f7;background:rgba(168,85,247,.22)}
 #res{margin-top:18px}
 .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
@@ -990,7 +990,7 @@ body.viewing:before{display:none}
   </div>
 
   <small>
-    Nothing is saved on a server — your words travel inside the link.<br><br>
+    Your words travel inside the link. AI ideas sends your text to an AI service to write suggestions.<br><br>
     Made with ❤️ by <strong>Kepha</strong><br>
     <a href="mailto:certifiedloner237@gmail.com">certifiedloner237@gmail.com</a>
   </small>
@@ -1063,7 +1063,7 @@ body.viewing:before{display:none}
   <section class="screen" data-screen="saved" aria-labelledby="savedTitle" hidden>
     <div class="screen-head head-saved"><div><span class="section-kicker">YOUR LIBRARY</span><h2 id="savedTitle">Saved</h2><p>Stored only on this device.</p></div><span class="template-count" id="savedCount">0 saved</span></div>
     <input id="savedSearch" class="template-search" type="search" placeholder="⌕  Search your creations..." aria-label="Search saved creations">
-    <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option></select></div>
+    <div class="saved-tools"><select id="savedFilter" aria-label="Filter saved creations"><option value="all">All categories</option><option value="romance">Romance</option><option value="friendship">Friendship</option><option value="celebrations">Celebrations</option><option value="games">Games</option><option value="life">Everyday</option><option value="fun">Fun</option><option value="adult">18+ After Dark</option></select></div>
     <div id="savedList" class="saved-list"><p class="saved-empty">Save a link you create and it will stay on this device.</p></div>
     <button type="button" class="utility saved-new" data-tab="ideas">+ Make a new one</button>
   </section>
@@ -1192,7 +1192,7 @@ const templateMeta={
 'Thank you':['friendship','💐','Give someone their flowers'],
 'Say sorry':['friendship','🕊️','Make things right']
 };
-const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday'],['adult','🔞 18+ After Dark']];
+const categories=[['all','✦ All'],['romance','♡ Romance'],['friendship','🫶 Friendship'],['celebrations','🎉 Celebrations'],['games','🎲 Games'],['life','☕ Everyday'],['fun','😄 Fun'],['adult','🔞 18+ After Dark']];
 const HEART='M32 54C17 44 8 36 8 25.5C8 17.5 14 11.5 21.5 11.5C26.5 11.5 30 14 32 18C34 14 37.5 11.5 42.5 11.5C50 11.5 56 17.5 56 25.5C56 36 47 44 32 54Z';
 /* Glass icon for each template: [top colour, bottom colour, symbol] */
 const glassIcons={
@@ -1321,7 +1321,7 @@ function maker(){
           note.textContent="Tap one to replace the current text.";
           suggestions.forEach(suggestion=>{
             const option=document.createElement("button");option.type="button";option.className="field-ai-option";option.textContent=suggestion;
-            option.onclick=()=>{control.value=suggestion;control.dispatchEvent(new Event("input",{bubbles:true}));control.dispatchEvent(new Event("change",{bubbles:true}));options.querySelectorAll("button").forEach(x=>x.classList.toggle("pick",x===option));note.textContent="Updated ✓ You can edit it further.";};
+            option.onclick=()=>{control.value=control.maxLength>0?suggestion.slice(0,control.maxLength):suggestion;control.dispatchEvent(new Event("input",{bubbles:true}));control.dispatchEvent(new Event("change",{bubbles:true}));options.querySelectorAll("button").forEach(x=>x.classList.toggle("pick",x===option));note.textContent="Updated ✓ You can edit it further.";};
             options.append(option);
           });
         }catch(error){note.textContent=error.name==="AbortError"?"AI is taking too long. Please try again.":(error.message||"AI is unavailable. Try again.")}
@@ -1380,8 +1380,8 @@ function maker(){
   };
   $('templateSearch').addEventListener('input',renderGallery);
   fill();restoreDraft();lastAllowedTemplate=$('tpl').value;renderGallery();updateLivePreview();setupFieldAI();
-  f.addEventListener('input',()=>{saveDraft();updateLivePreview()});f.addEventListener('change',()=>{saveDraft();updateLivePreview()});
-  $('clearDraft').onclick=()=>{try{localStorage.removeItem(DRAFT_KEY)}catch{};fill();$('draftNote').textContent='Saved draft cleared.'};
+  f.addEventListener('input',()=>{$('res').hidden=true;saveDraft();updateLivePreview()});f.addEventListener('change',()=>{saveDraft();updateLivePreview()});
+  $('clearDraft').onclick=()=>{try{localStorage.removeItem(DRAFT_KEY)}catch{};fill();updateLivePreview();$('draftNote').textContent='Saved draft cleared.'};
   f.onsubmit=async e=>{
     e.preventDefault();
     const d=Object.fromEntries(new FormData(f));
@@ -1463,7 +1463,8 @@ function view(d){
   $('notForMe').onclick=()=>{$('coverTitle').textContent='No problem';$('coverText').textContent='Nothing else to see here.';$('coverFor').textContent='Closed';$('openIt').hidden=true;$('notForMe').hidden=true};
   $('yes').textContent=s('yes')||'Yes';$('no').textContent=s('no')||'No';
   $('win').textContent=s('win');$('after').textContent=s('after');
-  const wa=s('wa').replace(/\D/g,'');
+  let wa=s('wa').replace(/\D/g,'').replace(/^00/,'');
+  if(/^6\d{8}$/.test(wa))wa='237'+wa;
   let selectedReply='';
   const send=()=>$('send').href='https://wa.me/'+wa+'?text='+encodeURIComponent((s('to')?s('to')+' here. ':'')+s('yes')+(selectedReply?' My choice: '+selectedReply:''));
   send();
@@ -1534,7 +1535,8 @@ function view(d){
       no.removeEventListener('pointerenter',onNoEnter);
       no.removeEventListener('pointerdown',onNoDown);
       no.removeEventListener('click',onNoKeyboard);
-      no.addEventListener('click',win,{once:true});
+      const turned=Date.now();
+      no.addEventListener('click',()=>{if(Date.now()-turned>400)win()});
       return;
     }
     $('tease').textContent=lines[n++];

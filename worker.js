@@ -21,10 +21,11 @@ export default {
     if(request.method!=="POST")return json({error:"Method not allowed."},405);
     if(!env.GEMINI_API_KEY)return json({error:"AI service is not configured yet."},503);
     let body;try{body=await request.json()}catch{return json({error:"Invalid request."},400)}
+    if(!body||typeof body!=="object")return json({error:"Invalid request."},400);
     const clean=(v,n)=>String(v||"").trim().slice(0,n);
     const field=clean(body.field,30),fieldLabel=clean(body.fieldLabel,80);
     const current=clean(body.current||body.choice,600),situation=clean(body.situation,500);
-    if(!current||!situation)return json({error:"A current message and situation are required."},400);
+    if(!situation)return json({error:"Type your question first."},400);
     const prompt=[
       "You are the Make Am writing assistant. Help the creator rewrite one field in a playful, natural, locally fluent way.",
       "Generate exactly 3 distinct alternatives for the requested field. Preserve the original intent and context.",
@@ -32,7 +33,7 @@ export default {
       "Keep wording respectful, natural, concise, and suitable for the selected template. Never add pressure, threats, or invented personal facts.",
       "Return only valid JSON in this exact shape: {\"suggestions\":[\"...\",\"...\",\"...\"]}.",
       "Field: "+(fieldLabel||field||"Message"),
-      "Current wording: "+current,
+      "Current wording: "+(current||"(empty, write new options)"),
       "Situation/question: "+situation,
       "Extra message: "+clean(body.details,500),
       "Existing teasing lines: "+clean(body.teasing,600),

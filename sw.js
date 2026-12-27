@@ -1,4 +1,4 @@
-const CACHE='make-am-v25';
+const CACHE='make-am-v26';
 const CORE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
@@ -28,7 +28,8 @@ self.addEventListener('fetch',event=>{
       const response=await fetch(request);
       if(response.ok){
         const cache=await caches.open(CACHE);
-        await cache.put(request,response.clone());
+        // drop ?m=... so shared messages do not pile up in the cache
+        await cache.put(url.origin+url.pathname,response.clone());
       }
       return response;
     }catch(error){
