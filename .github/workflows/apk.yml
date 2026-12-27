@@ -17,8 +17,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle -p android assembleDebug
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk make-am.apk
+      - run: echo "$SIGNING_KEYSTORE" | base64 -d > "$RUNNER_TEMP/makeam.p12"
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+      - run: gradle -p android assembleRelease
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/makeam.p12
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+      - run: cp android/app/build/outputs/apk/release/app-release.apk make-am.apk
       - run: gh release create "app-${{ github.run_number }}" make-am.apk --title "Make Am app" --notes "Android app" --latest
         env:
           GH_TOKEN: ${{ github.token }}
