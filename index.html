@@ -1535,8 +1535,10 @@ function view(d){
       no.removeEventListener('pointerenter',onNoEnter);
       no.removeEventListener('pointerdown',onNoDown);
       no.removeEventListener('click',onNoKeyboard);
+      // the tap that turns No into Yes counts as Yes, except on After Dark (consent)
       const turned=Date.now();
-      no.addEventListener('click',()=>{if(Date.now()-turned>400)win()});
+      if(adult)no.addEventListener('click',()=>{if(Date.now()-turned>400)win()});
+      else no.addEventListener('click',win,{once:true});
       return;
     }
     $('tease').textContent=lines[n++];
